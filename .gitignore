@@ -1,0 +1,18 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+.ipynb_checkpoints/
+.pytest_cache/
+# large / regenerable
+data/processed/*
+!data/processed/.gitkeep
+# generated artefacts ARE part of the submission (small .md/.json evidence files)
+# vector store (rebuilt by scripts/build_index.py)
+.chroma/
+chroma/
+*.sqlite3
+# logs
+*.log
+# local working notes
+docs/RESUME.md

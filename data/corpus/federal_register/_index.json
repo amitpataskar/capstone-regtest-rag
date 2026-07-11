@@ -1,0 +1,168 @@
+{
+  "description": "Documents matching '\"automated clearing house\"'",
+  "count": 829,
+  "total_pages": 42,
+  "next_page_url": "https://www.federalregister.gov/api/v1/documents?conditions%5Bterm%5D=%22automated+clearing+house%22&fields%5B%5D=document_number&fields%5B%5D=title&fields%5B%5D=publication_date&fields%5B%5D=pdf_url&fields%5B%5D=html_url&fields%5B%5D=type&format=json&order=newest&page=2&per_page=20",
+  "results": [
+    {
+      "document_number": "2026-12559",
+      "title": "Federal Acquisition Regulation: Revolutionary Federal Acquisition Regulation Overhaul Parts 1, 2, 4, 33, 39, 40, and 53",
+      "publication_date": "2026-06-23",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-06-23/pdf/2026-12559.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2026/06/23/2026-12559/federal-acquisition-regulation-revolutionary-federal-acquisition-regulation-overhaul-parts-1-2-4-33",
+      "type": "Proposed Rule"
+    },
+    {
+      "document_number": "2026-11140",
+      "title": "Federal Independent Dispute Resolution Operations",
+      "publication_date": "2026-06-04",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-06-04/pdf/2026-11140.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2026/06/04/2026-11140/federal-independent-dispute-resolution-operations",
+      "type": "Rule"
+    },
+    {
+      "document_number": "2026-09193",
+      "title": "Review of the Commission's Assessment and Collection of Regulatory Fees for Fiscal Year 2026",
+      "publication_date": "2026-05-08",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-05-08/pdf/2026-09193.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2026/05/08/2026-09193/review-of-the-commissions-assessment-and-collection-of-regulatory-fees-for-fiscal-year-2026",
+      "type": "Proposed Rule"
+    },
+    {
+      "document_number": "2026-08507",
+      "title": "Fisheries of the Northeastern United States; Greater Atlantic Region Catch Share Cost Recovery Program Updates",
+      "publication_date": "2026-05-01",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-05-01/pdf/2026-08507.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2026/05/01/2026-08507/fisheries-of-the-northeastern-united-states-greater-atlantic-region-catch-share-cost-recovery",
+      "type": "Proposed Rule"
+    },
+    {
+      "document_number": "2026-08278",
+      "title": "Management of Federal Agency Disbursements",
+      "publication_date": "2026-04-29",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-29/pdf/2026-08278.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2026/04/29/2026-08278/management-of-federal-agency-disbursements",
+      "type": "Proposed Rule"
+    },
+    {
+      "document_number": "2026-07537",
+      "title": "Magnuson-Stevens Act Provisions; Fisheries Off West Coast States; Pacific Coast Groundfish Fishery; Pacific Coast Groundfish Fishery Management Plan; Amendment 36; Limited Entry Fixed Gear Follow-On Actions",
+      "publication_date": "2026-04-17",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-04-17/pdf/2026-07537.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2026/04/17/2026-07537/magnuson-stevens-act-provisions-fisheries-off-west-coast-states-pacific-coast-groundfish-fishery",
+      "type": "Proposed Rule"
+    },
+    {
+      "document_number": "2026-05276",
+      "title": "Over-the-Counter Monograph Drug Facility Fee Rates for Fiscal Year 2026",
+      "publication_date": "2026-03-18",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-03-18/pdf/2026-05276.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2026/03/18/2026-05276/over-the-counter-monograph-drug-facility-fee-rates-for-fiscal-year-2026",
+      "type": "Notice"
+    },
+    {
+      "document_number": "2026-04594",
+      "title": "Submission for Office of Management and Budget Review; Title Central Authority Payment Service (New Collection)",
+      "publication_date": "2026-03-10",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-03-10/pdf/2026-04594.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2026/03/10/2026-04594/submission-for-office-of-management-and-budget-review-title-central-authority-payment-service-new",
+      "type": "Notice"
+    },
+    {
+      "document_number": "2026-00391",
+      "title": "Agency Information Collection Activities: Announcement of Board Approval Under Delegated Authority and Submission to OMB",
+      "publication_date": "2026-01-12",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-12/pdf/2026-00391.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2026/01/12/2026-00391/agency-information-collection-activities-announcement-of-board-approval-under-delegated-authority",
+      "type": "Notice"
+    },
+    {
+      "document_number": "2025-24171",
+      "title": "Electronic Refunds",
+      "publication_date": "2026-01-02",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2026-01-02/pdf/2025-24171.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2026/01/02/2025-24171/electronic-refunds",
+      "type": "Rule"
+    },
+    {
+      "document_number": "2025-23852",
+      "title": "Over-the-Counter Monograph Drug User Fee Amendments-OTC Monograph Order Request Fee Rates for Fiscal Year 2026",
+      "publication_date": "2025-12-29",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2025-12-29/pdf/2025-23852.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2025/12/29/2025-23852/over-the-counter-monograph-drug-user-fee-amendments-otc-monograph-order-request-fee-rates-for-fiscal",
+      "type": "Notice"
+    },
+    {
+      "document_number": "2025-21519",
+      "title": "Extension of a Currently Approved Information Collection: Application Form for U.S. Department of the Treasury Accountable Official Stored Value Card (SVC) Program",
+      "publication_date": "2025-11-28",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2025-11-28/pdf/2025-21519.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2025/11/28/2025-21519/extension-of-a-currently-approved-information-collection-application-form-for-us-department-of-the",
+      "type": "Notice"
+    },
+    {
+      "document_number": "2025-19664",
+      "title": "Grant Guideline; Notice",
+      "publication_date": "2025-10-27",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2025-10-27/pdf/2025-19664.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2025/10/27/2025-19664/grant-guideline-notice",
+      "type": "Notice"
+    },
+    {
+      "document_number": "2025-19642",
+      "title": "U.S. Citizenship and Immigration Services Employment-Based Immigrant Visa, Fifth Preference (EB-5) Fee Rule",
+      "publication_date": "2025-10-23",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2025-10-23/pdf/2025-19642.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2025/10/23/2025-19642/us-citizenship-and-immigration-services-employment-based-immigrant-visa-fifth-preference-eb-5-fee",
+      "type": "Proposed Rule"
+    },
+    {
+      "document_number": "2025-19292",
+      "title": "Requiring Online Submission of Applications for and Renewals of DEA Registration: Technical Correction",
+      "publication_date": "2025-10-02",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2025-10-02/pdf/2025-19292.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2025/10/02/2025-19292/requiring-online-submission-of-applications-for-and-renewals-of-dea-registration-technical",
+      "type": "Rule"
+    },
+    {
+      "document_number": "2025-18351",
+      "title": "Proposed Information Collection Activity; Central Authority Payment Service (New Collection)",
+      "publication_date": "2025-09-22",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2025-09-22/pdf/2025-18351.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2025/09/22/2025-18351/proposed-information-collection-activity-central-authority-payment-service-new-collection",
+      "type": "Notice"
+    },
+    {
+      "document_number": "2025-18075",
+      "title": "Fee Rate for Using a Priority Review Voucher in Fiscal Year 2026",
+      "publication_date": "2025-09-18",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2025-09-18/pdf/2025-18075.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2025/09/18/2025-18075/fee-rate-for-using-a-priority-review-voucher-in-fiscal-year-2026",
+      "type": "Notice"
+    },
+    {
+      "document_number": "2025-14417",
+      "title": "Animal Drug User Fee Rates and Payment Procedures for Fiscal Year 2026",
+      "publication_date": "2025-07-30",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2025-07-30/pdf/2025-14417.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2025/07/30/2025-14417/animal-drug-user-fee-rates-and-payment-procedures-for-fiscal-year-2026",
+      "type": "Notice"
+    },
+    {
+      "document_number": "2025-14416",
+      "title": "Biosimilar User Fee Rates for Fiscal Year 2026",
+      "publication_date": "2025-07-30",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2025-07-30/pdf/2025-14416.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2025/07/30/2025-14416/biosimilar-user-fee-rates-for-fiscal-year-2026",
+      "type": "Notice"
+    },
+    {
+      "document_number": "2025-14415",
+      "title": "Food Safety Modernization Act Third-Party Certification Program User Fee Rate for Fiscal Year 2026",
+      "publication_date": "2025-07-30",
+      "pdf_url": "https://www.govinfo.gov/content/pkg/FR-2025-07-30/pdf/2025-14415.pdf",
+      "html_url": "https://www.federalregister.gov/documents/2025/07/30/2025-14415/food-safety-modernization-act-third-party-certification-program-user-fee-rate-for-fiscal-year-2026",
+      "type": "Notice"
+    }
+  ]
+}

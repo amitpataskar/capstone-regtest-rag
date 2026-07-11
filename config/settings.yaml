@@ -1,0 +1,72 @@
+# RegTest-RAG configuration
+
+# DOMAIN-AGNOSTIC: point the engine at any set of knowledge sources.
+# The committed/evaluated instance is ACH (regulatory + engagement); a 2nd corpus is optional.
+knowledge:
+  sources:
+    - name: regulatory          # Layer A — real public regulation (the real public corpus)
+      path: data/corpus
+      track: regulatory
+    - name: engagement          # Layer B — fictional engagement KB (synthetic SUT spec)
+      path: data/knowledge/engagement
+      track: techno-functional
+
+paths:
+  processed_dir: data/processed
+  outputs_dir: data/outputs
+  chroma_dir: .chroma
+
+embedding:
+  model: BAAI/bge-small-en-v1.5
+  device: cpu
+
+reranker:                       # MANDATORY second stage of two-stage retrieval
+  model: BAAI/bge-reranker-base
+  device: cpu
+
+llm:
+  backend: llama_cpp            # llama_cpp (local) | api (capped fallback)
+  model_path: F:/models/qwen7b/Qwen2.5-7B-Instruct-Q4_K_M.gguf
+  n_ctx: 8192
+  temperature: 0.2
+  max_tokens: 1200              # per-call output cap; ~6 min/call on this CPU (measured 358s)
+  api_fallback: false
+
+chunking:
+  strategy: semantic_overlap    # semantic, overlapping (NOT fixed-char)
+  max_chars: 1800
+  overlap_chars: 200
+
+retrieval:
+  top_k: 20
+  rerank_top_n: 6
+  min_grounding_score: 0.30     # below -> guardrail abstains
+
+# Multi-agent pipeline: writer roles -> red-team critic -> refine loop
+pipeline:
+  core_artifacts: [functional_requirement, technical_requirement, scenario, test_case]
+  stretch_artifacts: [test_data]      # test data + execution are STRETCH, not core
+  balance:                      # ~60/40 toward techno-functional
+    techno_functional: 0.60
+    regulatory: 0.40
+
+# Scope boundary (tightened 2026-06-27): depth on the measured core; breadth = stretch
+scope:
+  core:    [corpus_engineering, two_stage_retrieval_reranker, grounded_generation_with_citations,
+            red_team_refine_loop, ragas_trulens_eval, guardrails, reproducibility]
+  stretch: [test_data_generation, simulator_execution, domain_agnostic_second_corpus,
+            multi_lens_redteam_panel]
+
+critique:
+  lenses: [grounding, coverage, contradiction]   # single critic, multi-lens
+  max_rounds: 2                 # threshold-gated refinement
+  pass_threshold: 0.80          # stop refining when score >= this
+
+generation:
+  case_types: [happy, unhappy, edge]
+  require_citation: true
+
+evaluation:
+  ragas_metrics: [faithfulness, answer_relevancy, context_precision, context_recall]
+  human_subset_size: 25
+  report_critique_lift: true    # headline: groundedness/hallucination before vs after red-team

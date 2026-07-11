@@ -1,0 +1,477 @@
+{
+  "scope": "Originator profile migration and validation",
+  "stages": {
+    "functional_requirements": {
+      "reasoning": "The functional requirements are derived from the need to ensure that all originator profiles are correctly migrated and validated before the go-live date, as well as the accuracy of the data and the compliance with regulatory requirements.",
+      "gaps": [
+        {
+          "issue": "The context does not specify the exact validation criteria for originator profiles, such as the specific checks or processes involved.",
+          "kind": "missing",
+          "sources": [
+            "[engagement: cutover_constraints]"
+          ]
+        }
+      ],
+      "dropped": 0,
+      "parse_failure": false,
+      "items": [
+        {
+          "id": "FR-01",
+          "epic": "Originator profile migration and validation",
+          "title": "All originator profiles must be loaded and validated before go-live.",
+          "statement": "All originator profiles must be loaded and validated before the go-live date to ensure correct settlement posting in CoreOne and to meet regulatory requirements.",
+          "track": "functional",
+          "acceptance_criteria": [
+            "100% of originator profiles are loaded and validated before go-live.",
+            "Correct settlement posting in CoreOne."
+          ],
+          "citations": [
+            {
+              "source": "engagement: cutover_constraints",
+              "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+              "quote": "100% of originator profiles loaded and validated BEFORE go-live."
+            }
+          ]
+        }
+      ]
+    },
+    "technical_requirements": {
+      "reasoning": "Extracting relevant technical requirements from the provided context, focusing on formats, fields, batch, reconciliation, and settlement.",
+      "gaps": [
+        {
+          "issue": "Specific field names or formats for originator profiles are not provided.",
+          "kind": "missing",
+          "sources": [
+            "[engagement: originator_profile_spec]"
+          ]
+        },
+        {
+          "issue": "Details on the exact batch process for originator profile migration are not provided.",
+          "kind": "missing",
+          "sources": [
+            "[engagement: migration_overview]"
+          ]
+        },
+        {
+          "issue": "Information on the specific reconciliation process, beyond the stated criteria, is not provided.",
+          "kind": "missing",
+          "sources": [
+            "[engagement: migration_overview]"
+          ]
+        }
+      ],
+      "dropped": 0,
+      "parse_failure": false,
+      "items": [
+        {
+          "id": "TR-01",
+          "epic": "Originator profile migration and validation",
+          "title": "Originator profile and limit migration accuracy",
+          "statement": "All originator profiles and limits must be 100% correct and loaded before go-live.",
+          "track": "technical",
+          "interfaces_or_fields": [
+            "originator profiles",
+            "limits"
+          ],
+          "citations": [
+            {
+              "source": "engagement: migration_overview",
+              "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+              "quote": "Originator profile/limit migration accuracy (loaded before cutover; must be 100% correct)."
+            }
+          ]
+        },
+        {
+          "id": "TR-02",
+          "epic": "Originator profile migration and validation",
+          "title": "Sanctions/AML validation",
+          "statement": "All originator profiles must be screened for sanctions and AML from day one.",
+          "track": "technical",
+          "interfaces_or_fields": [
+            "originator profiles"
+          ],
+          "citations": [
+            {
+              "source": "engagement: cutover_constraints",
+              "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+              "quote": "100% of CCB transactions screened (sanctions + AML) from day one."
+            }
+          ]
+        },
+        {
+          "id": "TR-03",
+          "epic": "Originator profile migration and validation",
+          "title": "Originator profile validation criteria",
+          "statement": "An originator cannot be activated without a valid Company ID, name, at least one authorised SEC code, and a settlement account.",
+          "track": "technical",
+          "interfaces_or_fields": [
+            "originator profiles"
+          ],
+          "citations": [
+            {
+              "source": "engagement: originator_profile_spec",
+              "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
+              "quote": "An originator cannot be activated without a valid Company ID, name, >=1 authorised SEC code, and a settlement account."
+            }
+          ]
+        },
+        {
+          "id": "TR-04",
+          "epic": "Originator profile migration and validation",
+          "title": "SEC code validation",
+          "statement": "Entries with an SEC code not on the authorised list are rejected with reason `UNAUTH-SEC`.",
+          "track": "technical",
+          "interfaces_or_fields": [
+            "originator profiles"
+          ],
+          "citations": [
+            {
+              "source": "engagement: originator_profile_spec",
+              "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
+              "quote": "Entries with an SEC code not on the authorised list are rejected with reason `UNAUTH-SEC`."
+            }
+          ]
+        },
+        {
+          "id": "TR-05",
+          "epic": "Originator profile migration and validation",
+          "title": "Originator profile migration format",
+          "statement": "Originator profiles and limits are migrated from CCB's PaymentCenter and branch-maintained spreadsheets to MNB's ACH-Hub.",
+          "track": "technical",
+          "interfaces_or_fields": [
+            "originator profiles",
+            "limits"
+          ],
+          "citations": [
+            {
+              "source": "engagement: migration_overview",
+              "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+              "quote": "Originator profiles, limits, and warehoused entries migrate into ACH-Hub."
+            }
+          ]
+        },
+        {
+          "id": "TR-06",
+          "epic": "Originator profile migration and validation",
+          "title": "Reconciliation requirements",
+          "statement": "Reconciliation must include submitted vs settled, and processed vs screened transactions.",
+          "track": "technical",
+          "interfaces_or_fields": [
+            "reconciliation"
+          ],
+          "citations": [
+            {
+              "source": "engagement: migration_overview",
+              "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+              "quote": "Reconciliation: submitted vs settled, and processed vs screened."
+            }
+          ]
+        }
+      ]
+    },
+    "scenarios[FR-01]": {
+      "reasoning": "The requirement [FR-01] mandates that all originator profiles must be loaded and validated before the go-live date to ensure correct settlement posting in CoreOne and to meet regulatory requirements. The grounding context provides details on the necessary steps and constraints for this requirement, including the need for 100% validation of originator profiles before go-live.",
+      "gaps": [
+        {
+          "issue": "No specific details on the validation process or criteria for originator profiles.",
+          "kind": "missing",
+          "sources": [
+            "[engagement: originator_profile_spec]"
+          ]
+        }
+      ],
+      "dropped": 0,
+      "parse_failure": false,
+      "items": [
+        {
+          "id": "SC-FR-01-01",
+          "requirement_id": "FR-01",
+          "track": "functional",
+          "title": "All originator profiles are loaded and validated before go-live",
+          "description": "This scenario verifies that all originator profiles are loaded and validated before the go-live date to ensure correct settlement posting in CoreOne and to meet regulatory requirements.",
+          "citations": [
+            {
+              "source": "engagement: cutover_constraints",
+              "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+              "quote": "100% of originator profiles loaded and validated BEFORE go-live."
+            }
+          ],
+          "cases": []
+        }
+      ]
+    },
+    "scenarios[TR-01]": {
+      "reasoning": "The requirement TR-01 mandates that all originator profiles and limits must be 100% correct and loaded before go-live. This is supported by multiple sources, including engagement documents and regulatory requirements.",
+      "gaps": [
+        {
+          "issue": "No specific validation process or criteria are provided for the 100% correctness of originator profiles and limits.",
+          "kind": "missing",
+          "sources": [
+            "[engagement: cutover_constraints]",
+            "[engagement: migration_overview]"
+          ]
+        }
+      ],
+      "dropped": 0,
+      "parse_failure": false,
+      "items": [
+        {
+          "id": "SC-TR-01-01",
+          "requirement_id": "TR-01",
+          "track": "technical",
+          "title": "100% Correct Originator Profiles and Limits Loaded Before Go-Live",
+          "description": "Verify that all originator profiles and limits are 100% correct and loaded before the go-live date to ensure smooth operation.",
+          "citations": [
+            {
+              "source": "engagement: cutover_constraints",
+              "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+              "quote": "100% of originator profiles loaded and validated BEFORE go-live."
+            },
+            {
+              "source": "engagement: migration_overview",
+              "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+              "quote": "Originator profile/limit migration accuracy (loaded before cutover; must be 100% correct)."
+            }
+          ],
+          "cases": []
+        }
+      ]
+    },
+    "cases[SC-FR-01-01]": {
+      "reasoning": "The task is to derive test cases for the scenario where all originator profiles are loaded and validated before go-live. The context provides details on the requirements, constraints, and specifications related to originator profiles, ACH-Hub, and regulatory compliance.",
+      "gaps": [
+        {
+          "issue": "The context does not specify the exact validation process or criteria for the originator profiles.",
+          "kind": "missing",
+          "sources": [
+            "[engagement: originator_profile_spec]",
+            "[engagement: cutover_constraints]"
+          ]
+        },
+        {
+          "issue": "The context does not provide specific details on the consequences of failing to load and validate originator profiles before go-live.",
+          "kind": "missing",
+          "sources": [
+            "[engagement: cutover_constraints]",
+            "[engagement: originator_profile_spec]"
+          ]
+        }
+      ],
+      "dropped": 0,
+      "parse_failure": false,
+      "items": [
+        {
+          "id": "TC-SC-FR-01-01-01",
+          "scenario_id": "SC-01",
+          "title": "All originator profiles are loaded and validated before go-live (happy path)",
+          "track": "functional",
+          "case_type": "happy",
+          "preconditions": [
+            "All originator profiles are loaded into ACH-Hub.",
+            "Validation of all originator profiles is completed.",
+            "All originator profiles meet the specified criteria (e.g., Company ID, Company Name, etc.)."
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "action": "Load all originator profiles into ACH-Hub.",
+              "expected": "All originator profiles are successfully loaded."
+            },
+            {
+              "step": 2,
+              "action": "Validate all originator profiles against the specified criteria.",
+              "expected": "All originator profiles are validated successfully."
+            }
+          ],
+          "expected_result": "All originator profiles are loaded and validated before go-live, meeting the requirement for correct settlement posting in CoreOne and regulatory compliance.",
+          "citations": [
+            {
+              "source": "engagement: originator_profile_spec",
+              "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::0",
+              "quote": "Defines the originator master data loaded into ACH-Hub before Horizon Weekend."
+            },
+            {
+              "source": "engagement: cutover_constraints",
+              "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+              "quote": "100% of originator profiles loaded and validated BEFORE go-live."
+            }
+          ]
+        },
+        {
+          "id": "TC-SC-FR-01-01-02",
+          "scenario_id": "SC-01",
+          "title": "Validation fails for an originator profile (unhappy path)",
+          "track": "functional",
+          "case_type": "unhappy",
+          "preconditions": [
+            "An originator profile is loaded into ACH-Hub.",
+            "The originator profile does not meet the specified criteria (e.g., incorrect Company ID, missing Company Name, etc.)."
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "action": "Load an originator profile into ACH-Hub.",
+              "expected": "The originator profile is loaded."
+            },
+            {
+              "step": 2,
+              "action": "Validate the originator profile against the specified criteria.",
+              "expected": "Validation fails for the originator profile."
+            }
+          ],
+          "expected_result": "The originator profile is not loaded and validated before go-live, failing to meet the requirement for correct settlement posting in CoreOne and regulatory compliance.",
+          "citations": [
+            {
+              "source": "engagement: originator_profile_spec",
+              "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::0",
+              "quote": "Defines the originator master data loaded into ACH-Hub before Horizon Weekend."
+            },
+            {
+              "source": "engagement: cutover_constraints",
+              "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+              "quote": "100% of originator profiles loaded and validated BEFORE go-live."
+            }
+          ]
+        },
+        {
+          "id": "TC-SC-FR-01-01-03",
+          "scenario_id": "SC-01",
+          "title": "Loading originator profiles on the go-live day (edge path)",
+          "track": "functional",
+          "case_type": "edge",
+          "preconditions": [
+            "Originator profiles are loaded into ACH-Hub on the go-live day."
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "action": "Load originator profiles into ACH-Hub on the go-live day.",
+              "expected": "The system rejects the loading of originator profiles."
+            }
+          ],
+          "expected_result": "The system does not allow the loading of originator profiles on the go-live day, ensuring all profiles are loaded and validated before go-live.",
+          "citations": [
+            {
+              "source": "engagement: cutover_constraints",
+              "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+              "quote": "100% of originator profiles loaded and validated BEFORE go-live."
+            }
+          ]
+        }
+      ]
+    },
+    "cases[SC-TR-01-01]": {
+      "reasoning": "Extract relevant facts, check for gaps, derive test cases, and cite sources.",
+      "gaps": [
+        {
+          "issue": "No specific citation for the validation process of originator profiles and limits.",
+          "kind": "missing",
+          "sources": [
+            "[engagement: cutover_constraints]"
+          ]
+        },
+        {
+          "issue": "No specific citation for the rollback testing process.",
+          "kind": "missing",
+          "sources": [
+            "[engagement: cutover_constraints]"
+          ]
+        },
+        {
+          "issue": "No specific citation for the reconciliation process.",
+          "kind": "missing",
+          "sources": [
+            "[engagement: migration_overview]"
+          ]
+        }
+      ],
+      "dropped": 0,
+      "parse_failure": false,
+      "items": [
+        {
+          "id": "TC-SC-TR-01-01-01",
+          "scenario_id": "SC-01",
+          "title": "All originator profiles and limits are 100% correct and loaded before go-live.",
+          "track": "technical",
+          "case_type": "happy",
+          "preconditions": [
+            "All originator profiles and limits are 100% correct and loaded before go-live."
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "action": "Verify that all originator profiles and limits are 100% correct and loaded before go-live.",
+              "expected": "All originator profiles and limits are verified and correct."
+            }
+          ],
+          "expected_result": "All originator profiles and limits are 100% correct and loaded before go-live.",
+          "citations": [
+            {
+              "source": "engagement: cutover_constraints",
+              "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+              "quote": "100% of originator profiles loaded and validated BEFORE go-live."
+            }
+          ]
+        },
+        {
+          "id": "TC-SC-TR-01-01-02",
+          "scenario_id": "SC-01",
+          "title": "Originator profiles and limits are not 100% correct and loaded before go-live.",
+          "track": "technical",
+          "case_type": "unhappy",
+          "preconditions": [
+            "Originator profiles and limits are not 100% correct and not loaded before go-live."
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "action": "Verify that all originator profiles and limits are 100% correct and loaded before go-live.",
+              "expected": "Verification fails, as profiles and limits are not correct or loaded."
+            }
+          ],
+          "expected_result": "Verification fails, as profiles and limits are not correct or loaded.",
+          "citations": [
+            {
+              "source": "engagement: cutover_constraints",
+              "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+              "quote": "100% of originator profiles loaded and validated BEFORE go-live."
+            }
+          ]
+        },
+        {
+          "id": "TC-SC-TR-01-01-03",
+          "scenario_id": "SC-01",
+          "title": "Edge case: Originator profile with a daily limit of $200,000 for a small-business originator.",
+          "track": "technical",
+          "case_type": "edge",
+          "preconditions": [
+            "A small-business originator with a daily limit of $200,000."
+          ],
+          "steps": [
+            {
+              "step": 1,
+              "action": "Verify the daily limit for the originator profile.",
+              "expected": "The daily limit is set to $200,000 for the small-business originator."
+            }
+          ],
+          "expected_result": "The daily limit is set to $200,000 for the small-business originator.",
+          "citations": [
+            {
+              "source": "engagement: limits_exposure_spec",
+              "chunk_id": "data\\knowledge\\engagement\\limits_exposure_spec.md::0",
+              "quote": "Small-business originators: default daily limit $200,000 unless individually raised."
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "timings_s": {
+    "functional_requirements": 333.0,
+    "technical_requirements": 729.1,
+    "scenarios[FR-01]": 280.7,
+    "scenarios[TR-01]": 278.7,
+    "cases[SC-FR-01-01]": 667.1,
+    "cases[SC-TR-01-01]": 478.5
+  }
+}

@@ -1,0 +1,37 @@
+# Core (open-source / local; near-zero cash cost)
+pydantic>=2.7
+pyyaml>=6.0
+
+# Document parsing / cleansing
+pymupdf>=1.24
+beautifulsoup4>=4.12
+lxml>=5.2
+# optional, heavier: unstructured>=0.15
+
+# Embeddings + cross-encoder reranker
+sentence-transformers>=3.0
+
+# Vector store
+chromadb>=0.5
+
+# Generation + orchestration
+# NOTE (Windows / Python 3.13): the PyPI sdist needs a C++ toolchain and may fail to build.
+# Use the maintainer's prebuilt CPU wheels instead:
+#   pip install llama-cpp-python==0.3.19 --only-binary :all: \
+#       --extra-index-url https://abetlen.github.io/llama-cpp-python/whl/cpu
+llama-cpp-python>=0.3
+langchain>=0.3
+langchain-community>=0.3
+langgraph>=0.2
+
+# Evaluation
+ragas>=0.2
+trulens-eval>=1.0
+datasets>=2.20
+
+# Demo + tooling
+streamlit>=1.36
+pandas>=2.2
+numpy>=1.26
+tqdm>=4.66
+pytest>=8.2

@@ -1,0 +1,45 @@
+# Project Horizon — FICTIONAL system-under-test (NOT the real regulatory corpus, NO real client data)
+# A bank merger used only to give the generator a concrete target to write tests against.
+
+engagement:
+  name: Project Horizon
+  acquirer: Meridian National Bank (MNB)      # surviving, outsourced ACH, many origination points
+  target: Cascade Community Bank (CCB)         # migrating, in-house ACH, few origination points
+  conversion: Horizon Weekend (fictional big-bang cutover)
+  mandate: "Consolidate onto the surviving platform; convert first, transform later"
+
+systems:                                       # invented vendor-neutral names
+  core_acquirer: CoreOne
+  core_target: LedgerPro
+  ach_acquirer: ACH-Hub (outsourced, no API)
+  ach_target: PaymentCenter (bank-hosted)
+  sanctions: ScreenGuard
+  aml: AlertWatch
+
+# Capability slice in scope: ACH origination validation.
+# Each requirement is what the generator turns into grounded scenarios + cases.
+requirements:
+  - id: R-01
+    capability: Originator profile validation
+    text: "Every originator must have a valid company ID, company name, authorised SEC codes, and a linked settlement account before activation."
+  - id: R-02
+    capability: SEC code authorisation
+    text: "Originators may only submit entries for SEC codes on their authorised list; PPD and CCD are authorised by default. Unauthorised SEC codes must be rejected."
+  - id: R-03
+    capability: Exposure / daily limit enforcement
+    text: "Per-originator daily and aggregate exposure limits must be enforced; a file that would breach a limit is rejected with a clear reason."
+  - id: R-04
+    capability: Prenotification handling
+    text: "Prenotes must be processed and validated ahead of live entries per applicable rules and timing."
+  - id: R-05
+    capability: Return handling
+    text: "Inbound returns (representative subset R01, R02, R03, R04, R07, R10, R16, R20, R23, R29) must be routed to the originator with the correct reason code and timing."
+  - id: R-06
+    capability: Notification of Change (NOC)
+    text: "NOCs (representative subset C01, C02, C03, C05, C07) must be surfaced to the originator who must act within the required banking days."
+  - id: R-07
+    capability: Same-Day ACH cut-off windows
+    text: "Entries submitted before the published Same-Day cut-off settle same day; after the cut-off they roll to the next window. Settlement timing must be correct."
+  - id: R-08
+    capability: Consumer error resolution (Reg E)
+    text: "Consumer-reported errors on ACH debits must follow Regulation E error-resolution timing and provisional-credit obligations."
