@@ -6,8 +6,8 @@ Three independent nets, none of which trusts the others:
   quoted text actually appear in it?) — no model involved, so it cannot hallucinate;
 - the judge scores artifacts BLIND: it sees only the artifact and its cited evidence,
   never the red-team critic's scores, so judge lift independently corroborates critic lift;
-- the human subset calibrates the judge (agreement rate), because an LLM grading an LLM
-  is only evidence once a human has graded the grader.
+- the human subset calibrates the judge (agreement rate), because an LLM scoring an LLM
+  is only evidence once a human has audited the scorer.
 """
 from __future__ import annotations
 import json

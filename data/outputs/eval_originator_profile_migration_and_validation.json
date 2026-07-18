@@ -1,0 +1,861 @@
+{
+  "scope": "Originator profile migration and validation",
+  "traceability": {
+    "original": {
+      "FR-01": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "TR-01": {
+        "citations": [
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "TR-02": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "TR-03": {
+        "citations": [
+          {
+            "source": "engagement: originator_profile_spec",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "TR-04": {
+        "citations": [
+          {
+            "source": "engagement: originator_profile_spec",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "TR-05": {
+        "citations": [
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": false
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 0,
+        "traceable": false
+      },
+      "TR-06": {
+        "citations": [
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "SC-FR-01-01": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "SC-TR-01-01": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 2,
+        "n_chunk_found": 2,
+        "n_quote_verbatim": 2,
+        "traceable": true
+      },
+      "TC-SC-FR-01-01-01": {
+        "citations": [
+          {
+            "source": "engagement: originator_profile_spec",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 2,
+        "n_chunk_found": 2,
+        "n_quote_verbatim": 2,
+        "traceable": true
+      },
+      "TC-SC-FR-01-01-02": {
+        "citations": [
+          {
+            "source": "engagement: originator_profile_spec",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 2,
+        "n_chunk_found": 2,
+        "n_quote_verbatim": 2,
+        "traceable": true
+      },
+      "TC-SC-FR-01-01-03": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "TC-SC-TR-01-01-01": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "TC-SC-TR-01-01-02": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "TC-SC-TR-01-01-03": {
+        "citations": [
+          {
+            "source": "engagement: limits_exposure_spec",
+            "chunk_id": "data\\knowledge\\engagement\\limits_exposure_spec.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": false
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 0,
+        "traceable": false
+      }
+    },
+    "refined": {
+      "FR-01": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: originator_profile_spec",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "Federal Register 2026-11140",
+            "chunk_id": "data\\corpus\\federal_register\\2026-11140.pdf::1528",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": false
+          }
+        ],
+        "n_citations": 5,
+        "n_chunk_found": 5,
+        "n_quote_verbatim": 4,
+        "traceable": true
+      },
+      "TR-01": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "TR-02": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 2,
+        "n_chunk_found": 2,
+        "n_quote_verbatim": 2,
+        "traceable": true
+      },
+      "TR-03": {
+        "citations": [
+          {
+            "source": "engagement: originator_profile_spec",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: originator_profile_spec",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": false
+          }
+        ],
+        "n_citations": 3,
+        "n_chunk_found": 3,
+        "n_quote_verbatim": 2,
+        "traceable": true
+      },
+      "TR-04": {
+        "citations": [
+          {
+            "source": "engagement: originator_profile_spec",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "TR-05": {
+        "citations": [
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 2,
+        "n_chunk_found": 2,
+        "n_quote_verbatim": 2,
+        "traceable": true
+      },
+      "TR-06": {
+        "citations": [
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "SC-FR-01-01": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "SC-TR-01-01": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 2,
+        "n_chunk_found": 2,
+        "n_quote_verbatim": 2,
+        "traceable": true
+      },
+      "TC-SC-FR-01-01-01": {
+        "citations": [
+          {
+            "source": "engagement: originator_profile_spec",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": false
+          },
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 3,
+        "n_chunk_found": 3,
+        "n_quote_verbatim": 2,
+        "traceable": true
+      },
+      "TC-SC-FR-01-01-02": {
+        "citations": [
+          {
+            "source": "engagement: originator_profile_spec",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": false
+          },
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 3,
+        "n_chunk_found": 3,
+        "n_quote_verbatim": 2,
+        "traceable": true
+      },
+      "TC-SC-FR-01-01-03": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 1,
+        "n_chunk_found": 1,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      },
+      "TC-SC-TR-01-01-01": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 2,
+        "n_chunk_found": 2,
+        "n_quote_verbatim": 2,
+        "traceable": true
+      },
+      "TC-SC-TR-01-01-02": {
+        "citations": [
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          },
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 2,
+        "n_chunk_found": 2,
+        "n_quote_verbatim": 2,
+        "traceable": true
+      },
+      "TC-SC-TR-01-01-03": {
+        "citations": [
+          {
+            "source": "engagement: limits_exposure_spec",
+            "chunk_id": "data\\knowledge\\engagement\\limits_exposure_spec.md::0",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": false
+          },
+          {
+            "source": "engagement: originator_profile_spec",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
+            "id_set": true,
+            "chunk_found": true,
+            "quote_verbatim": true
+          }
+        ],
+        "n_citations": 2,
+        "n_chunk_found": 2,
+        "n_quote_verbatim": 1,
+        "traceable": true
+      }
+    }
+  },
+  "judge": {
+    "original": {
+      "FR-01": {
+        "groundedness": 1.0,
+        "verdict": "grounded",
+        "unsupported_claims": [],
+        "reasoning": "I checked the artifact's factual claims against the provided evidence passages to determine their groundedness."
+      },
+      "TR-01": {
+        "groundedness": 1.0,
+        "verdict": "grounded",
+        "unsupported_claims": [],
+        "reasoning": "The artifact makes a single factual claim about the accuracy and loading of originator profiles and limits before go-live. This claim is directly supported by the evidence provided."
+      },
+      "TR-02": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "All originator profiles must be screened for sanctions and AML from day one."
+        ],
+        "reasoning": "The artifact makes a claim about originator profiles being screened for sanctions and AML from day one. The evidence provided is about CCB transactions being screened from day one, which does not directly support the claim about originator profiles."
+      },
+      "TR-03": {
+        "groundedness": 1.0,
+        "verdict": "grounded",
+        "unsupported_claims": [],
+        "reasoning": "The artifact's factual claims are checked against the provided evidence passages. The artifact claims that an originator cannot be activated without a valid Company ID, name, at least one authorised SEC code, and a settlement account."
+      },
+      "TR-04": {
+        "groundedness": 1.0,
+        "verdict": "grounded",
+        "unsupported_claims": [],
+        "reasoning": "The artifact makes a single factual claim about the rejection of entries with an SEC code not on the authorised list. This claim is directly supported by the evidence."
+      },
+      "TR-05": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "Originator profiles and limits are migrated from CCB's PaymentCenter and branch-maintained spreadsheets to MNB's ACH-Hub."
+        ],
+        "reasoning": "The artifact claims that originator profiles and limits are migrated from CCB's PaymentCenter and branch-maintained spreadsheets to MNB's ACH-Hub. The evidence passage mentions that originator profiles, limits, and warehoused entries migrate into ACH-Hub."
+      },
+      "TR-06": {
+        "groundedness": 1.0,
+        "verdict": "grounded",
+        "unsupported_claims": [],
+        "reasoning": "The artifact makes a single factual claim about reconciliation requirements. The evidence passages are checked against this claim."
+      },
+      "SC-FR-01-01": {
+        "groundedness": 1.0,
+        "verdict": "grounded",
+        "unsupported_claims": [],
+        "reasoning": "I checked the artifact's factual claims against the provided evidence passages."
+      },
+      "SC-TR-01-01": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "Verify that all originator profiles and limits are 100% correct and loaded before the go-live date to ensure smooth operation."
+        ],
+        "reasoning": "I checked the artifact's claims against the provided evidence passages, focusing on the requirement that all originator profiles and limits must be 100% correct and loaded before go-live."
+      },
+      "TC-SC-FR-01-01-01": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "All originator profiles are loaded into ACH-Hub.",
+          "Validation of all originator profiles is completed.",
+          "All originator profiles meet the specified criteria (e.g., Company ID, Company Name, etc.).",
+          "All originator profiles are successfully loaded.",
+          "All originator profiles are validated successfully.",
+          "All originator profiles are loaded and validated before go-live, meeting the requirement for correct settlement posting in CoreOne and regulatory compliance."
+        ],
+        "reasoning": "I checked each factual claim in the artifact against the provided evidence passages."
+      },
+      "TC-SC-FR-01-01-02": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "An originator profile is loaded into ACH-Hub.",
+          "The originator profile is loaded.",
+          "Validation fails for the originator profile.",
+          "The originator profile is not loaded and validated before go-live, failing to meet the requirement for correct settlement posting in CoreOne and regulatory compliance."
+        ],
+        "reasoning": "Checked the artifact's factual claims against the provided evidence passages, focusing on the preconditions, steps, and expected result."
+      },
+      "TC-SC-FR-01-01-03": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "The system rejects the loading of originator profiles."
+        ],
+        "reasoning": "I checked the artifact's factual claims against the provided evidence passages to determine their groundedness."
+      },
+      "TC-SC-TR-01-01-01": {
+        "groundedness": 1.0,
+        "verdict": "grounded",
+        "unsupported_claims": [],
+        "reasoning": "I checked the artifact's factual claims against the provided evidence passages. The artifact claims that all originator profiles and limits are 100% correct and loaded before go-live, which is directly supported by the evidence."
+      },
+      "TC-SC-TR-01-01-02": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "Verification fails, as profiles and limits are not correct or loaded."
+        ],
+        "reasoning": "I checked the artifact's factual claims against the provided evidence passages."
+      },
+      "TC-SC-TR-01-01-03": {
+        "groundedness": 1.0,
+        "verdict": "grounded",
+        "unsupported_claims": [],
+        "reasoning": "I checked the factual claims in the artifact against the provided evidence passages."
+      }
+    },
+    "refined": {
+      "FR-01": {
+        "groundedness": 0.8,
+        "verdict": "partially_grounded",
+        "unsupported_claims": [
+          "All originator profiles must be loaded and validated before the go-live date to ensure correct settlement posting in CoreOne, meet regulatory requirements, and address NACHA dialect differences and Same-Day ACH window changes."
+        ],
+        "reasoning": "I checked each factual claim in the artifact against the provided evidence passages. The claims about settlement posting, regulatory requirements, and unauthorized SEC codes are supported. The claim about NACHA dialect differences and Same-Day ACH window changes is supported by the evidence. However, the claim about go-live date is not explicitly supported by the evidence."
+      },
+      "TR-01": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "All originator profiles and limits must be 100% correct and loaded before go-live. This requirement is based on N2 from [engagement: cutover_constraints], which states that 100% of originator profiles loaded and validated BEFORE go-live. To ensure this, the following actions and checks must be performed: verification of all originator profiles and limits, daily delta list maintenance until go-live, and validation of all data before the cutover."
+        ],
+        "reasoning": "I checked the artifact's claims against the provided evidence passages. The artifact claims that 100% of originator profiles and limits must be correct and loaded before go-live, based on N2 from [engagement: cutover_constraints]. I verified this claim against the evidence."
+      },
+      "TR-02": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "All originator profiles must be screened for sanctions and AML from day one."
+        ],
+        "reasoning": "The artifact makes a claim about originator profiles being screened for sanctions and AML from day one. The evidence passages are checked to see if they support this claim."
+      },
+      "TR-03": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "An originator cannot be activated without a valid Company ID, name, at least one authorised SEC code, a settlement account, and a `legacy_key` attribute for traceability after Company ID remapping."
+        ],
+        "reasoning": "I checked each factual claim in the artifact against the provided evidence passages."
+      },
+      "TR-04": {
+        "groundedness": 1.0,
+        "verdict": "grounded",
+        "unsupported_claims": [],
+        "reasoning": "The artifact makes a single factual claim about the rejection of entries with an SEC code not on the authorised list. This claim is directly supported by the evidence."
+      },
+      "TR-05": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "All originator profiles and limits are validated before being migrated to ensure accuracy and compliance."
+        ],
+        "reasoning": "I checked each factual claim in the artifact against the provided evidence passages to determine if they are supported."
+      },
+      "TR-06": {
+        "groundedness": 1.0,
+        "verdict": "grounded",
+        "unsupported_claims": [],
+        "reasoning": "The artifact states a requirement for reconciliation and cites a specific passage from the engagement overview. I checked if the cited passage supports the artifact's claim."
+      },
+      "SC-FR-01-01": {
+        "groundedness": 1.0,
+        "verdict": "grounded",
+        "unsupported_claims": [],
+        "reasoning": "I checked the artifact's claims against the provided evidence passages to determine their groundedness."
+      },
+      "SC-TR-01-01": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "Verify that all originator profiles and limits are 100% correct and loaded before the go-live date to ensure smooth operation."
+        ],
+        "reasoning": "I checked the artifact's claims against the provided evidence passages to determine their groundedness."
+      },
+      "TC-SC-FR-01-01-01": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "100% of originator profiles are loaded and validated before go-live."
+        ],
+        "reasoning": "I checked the artifact's factual claims against the provided evidence passages. The evidence is strictly from the given passages and no external assumptions were made."
+      },
+      "TC-SC-FR-01-01-02": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "The originator profile is loaded."
+        ],
+        "reasoning": "I checked each factual claim in the artifact against the provided evidence passages."
+      },
+      "TC-SC-FR-01-01-03": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "Originator profiles are loaded into ACH-Hub on the go-live day.",
+          "All originator profiles are validated before the go-live."
+        ],
+        "reasoning": "I checked the preconditions and steps in the artifact against the provided evidence passages."
+      },
+      "TC-SC-TR-01-01-01": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "All originator profiles and limits are 100% correct and loaded before go-live. (Cited from: engagement: cutover_constraints)"
+        ],
+        "reasoning": "I checked the artifact's claims against the provided evidence passages."
+      },
+      "TC-SC-TR-01-01-02": {
+        "groundedness": 0.0,
+        "verdict": "ungrounded",
+        "unsupported_claims": [
+          "Verify that all originator profiles and limits are 100% correct and loaded before go-live.",
+          "Verification fails, as profiles and limits are not correct or loaded.",
+          "Verify that originator profiles and limits are partially correct or partially loaded before go-live.",
+          "Verification fails, as profiles and limits are not fully correct or loaded."
+        ],
+        "reasoning": "I checked the factual claims in the artifact against the provided evidence passages."
+      },
+      "TC-SC-TR-01-01-03": {
+        "groundedness": 0.5,
+        "verdict": "partially_grounded",
+        "unsupported_claims": [
+          "The daily limit can be set to a value other than $200,000."
+        ],
+        "reasoning": "I checked the factual claims in the artifact against the provided evidence passages."
+      }
+    }
+  },
+  "human": {},
+  "timings_s": {
+    "judge.original.FR-01": 101.2,
+    "judge.original.TR-01": 63.6,
+    "judge.original.TR-02": 87.0,
+    "judge.original.TR-03": 72.0,
+    "judge.original.TR-04": 65.7,
+    "judge.original.TR-05": 88.7,
+    "judge.original.TR-06": 57.1,
+    "judge.original.SC-FR-01-01": 67.8,
+    "judge.original.SC-TR-01-01": 108.6,
+    "judge.original.TC-SC-FR-01-01-01": 159.4,
+    "judge.original.TC-SC-FR-01-01-02": 142.6,
+    "judge.original.TC-SC-FR-01-01-03": 83.3,
+    "judge.original.TC-SC-TR-01-01-01": 91.4,
+    "judge.original.TC-SC-TR-01-01-02": 83.1,
+    "judge.original.TC-SC-TR-01-01-03": 70.2,
+    "judge.refined.FR-01": 197.7,
+    "judge.refined.TR-01": 142.5,
+    "judge.refined.TR-02": 90.2,
+    "judge.refined.TR-03": 107.8,
+    "judge.refined.TR-04": 66.7,
+    "judge.refined.TR-05": 100.7,
+    "judge.refined.TR-06": 64.3,
+    "judge.refined.SC-FR-01-01": 68.7,
+    "judge.refined.SC-TR-01-01": 99.8,
+    "judge.refined.TC-SC-FR-01-01-01": 126.6,
+    "judge.refined.TC-SC-FR-01-01-02": 128.7,
+    "judge.refined.TC-SC-FR-01-01-03": 90.2,
+    "judge.refined.TC-SC-TR-01-01-01": 114.4,
+    "judge.refined.TC-SC-TR-01-01-02": 132.3,
+    "judge.refined.TC-SC-TR-01-01-03": 108.2
+  }
+}

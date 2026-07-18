@@ -16,3 +16,6 @@ chroma/
 *.log
 # local working notes
 docs/RESUME.md
+# personal working files that must never be committed
+*prompt_executive_presentation*
+executive_presentation.pptx
