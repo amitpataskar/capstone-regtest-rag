@@ -2,7 +2,7 @@
 
 Pipeline: guardrails -> blended retrieval (60/40) -> FR -> TR -> SC -> TC (stage-resumable)
 
-## functional_requirements  (333.0s, 1 kept / 0 dropped)
+## functional_requirements  (366.3s, 1 kept / 0 dropped)
 _Reasoning: The functional requirements are derived from the need to ensure that all originator profiles are correctly migrated and validated before the go-live date, as well as the accuracy of the data and the compliance with regulatory requirements._
 - GAP (missing): The context does not specify the exact validation criteria for originator profiles, such as the specific checks or processes involved.
 - **FR-01** All originator profiles must be loaded and validated before go-live. - All originator profiles must be loaded and validated before the go-live date to ensure correct settlement posting in CoreOne and to meet regulatory requirements.  _(cites: engagement: cutover_constraints)_

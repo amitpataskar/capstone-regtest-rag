@@ -467,7 +467,7 @@
     }
   },
   "timings_s": {
-    "functional_requirements": 333.0,
+    "functional_requirements": 366.3,
     "technical_requirements": 729.1,
     "scenarios[FR-01]": 280.7,
     "scenarios[TR-01]": 278.7,

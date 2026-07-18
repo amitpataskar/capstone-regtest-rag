@@ -265,12 +265,40 @@
           }
         ]
       },
-      "reports": [],
+      "reports": [
+        {
+          "target_id": "TR-03",
+          "artifact_type": "technical_requirement",
+          "round": 1,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact states that an originator cannot be activated without a valid Company ID, name, at least one authorised SEC code, and a settlement account. However, the context does not explicitly mention the requirement for a settlement account.",
+              "suggestion": "Add a citation to the context that explicitly mentions the requirement for a settlement account."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not cover the scenario where an originator has a valid Company ID, name, and authorised SEC code but lacks a settlement account.",
+              "suggestion": "Expand the artifact to include the scenario where an originator is missing a settlement account and specify the consequence or action required."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact and the context do not contradict each other, but the context does not explicitly mention the requirement for a settlement account, which is a critical part of the artifact.",
+              "suggestion": "Ensure that the context is updated to include the requirement for a settlement account."
+            }
+          ],
+          "passed": false
+        }
+      ],
       "refinements": [],
       "rounds_used": 0,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "needs_refine"
     },
     "TR-04": {
       "artifact_type": "technical_requirement",
@@ -309,12 +337,40 @@
           }
         ]
       },
-      "reports": [],
+      "reports": [
+        {
+          "target_id": "TR-04",
+          "artifact_type": "technical_requirement",
+          "round": 1,
+          "score": 0.5,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not provide a direct quote from the context that supports the statement about the `UNAUTH-SEC` reason.",
+              "suggestion": "Add a direct quote from the context, such as the one provided in the `citations` section."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not specify what happens when an entry with an authorised SEC code is processed.",
+              "suggestion": "Specify the processing outcome for entries with authorised SEC codes."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not explicitly state what happens to entries with authorised SEC codes, which could imply they are processed without issue, but this is not explicitly stated.",
+              "suggestion": "Clarify the processing outcome for entries with authorised SEC codes."
+            }
+          ],
+          "passed": false
+        }
+      ],
       "refinements": [],
       "rounds_used": 0,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "needs_refine"
     },
     "TR-05": {
       "artifact_type": "technical_requirement",
@@ -355,12 +411,40 @@
           }
         ]
       },
-      "reports": [],
+      "reports": [
+        {
+          "target_id": "TR-05",
+          "artifact_type": "technical_requirement",
+          "round": 1,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not specify the validation process for the originator profiles and limits.",
+              "suggestion": "Add a statement about the validation process for originator profiles and limits, such as 'All originator profiles and limits are validated before being migrated to ensure accuracy and compliance.'"
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not mention the specific fields or attributes of the originator profiles and limits that need to be validated.",
+              "suggestion": "List the specific fields or attributes of originator profiles and limits that need to be validated, such as 'Company ID, name, authorized SEC codes, and settlement account.'"
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not specify the source of the originator profiles and limits, which could be ambiguous.",
+              "suggestion": "Clarify the source of originator profiles and limits, such as 'Originator profiles and limits are primarily sourced from CCB's PaymentCenter and branch-maintained spreadsheets, with any discrepancies resolved before migration.'"
+            }
+          ],
+          "passed": false
+        }
+      ],
       "refinements": [],
       "rounds_used": 0,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "needs_refine"
     },
     "TR-06": {
       "artifact_type": "technical_requirement",
@@ -906,6 +990,9 @@
   "timings_s": {
     "FR-01.critique1": 370.0,
     "TR-01.critique1": 307.7,
-    "TR-02.critique1": 307.4
+    "TR-02.critique1": 307.4,
+    "TR-03.critique1": 563.4,
+    "TR-04.critique1": 269.4,
+    "TR-05.critique1": 434.3
   }
 }

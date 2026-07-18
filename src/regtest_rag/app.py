@@ -20,7 +20,8 @@ import streamlit as st
 REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO))
 from src.regtest_rag.config import load_settings                     # noqa: E402
-from src.regtest_rag import evaluation, guardrails                   # noqa: E402
+from src.regtest_rag import evaluation, guardrails, ui_theme         # noqa: E402
+from src.regtest_rag.prompts import PROMPT_VERSION                   # noqa: E402
 
 OUT = REPO / "data" / "outputs"
 DEFAULT_SCOPE = "Originator profile migration and validation"
@@ -90,9 +91,19 @@ def tail(path: Path, n: int = 40) -> str:
 
 # ----------------------------------------------------------------------------- layout
 st.set_page_config(page_title="RegTest-RAG", page_icon=None, layout="wide")
-st.title("RegTest-RAG - regulation-grounded test generation")
-st.caption(f"Index: {index_count():,} chunks | every artifact must cite the exact passage "
-           "that justifies it | red-teamed and evaluated, not just generated")
+st.markdown(ui_theme.CSS, unsafe_allow_html=True)
+st.markdown(ui_theme.page_header(
+    "RegTest-RAG Platform",
+    "Regulation-grounded test generation",
+    "Every artifact must cite the exact passage that justifies it — "
+    "red-teamed and evaluated, not just generated."), unsafe_allow_html=True)
+st.markdown(ui_theme.chips([
+    ("prompts", PROMPT_VERSION),
+    ("index", f"{index_count():,} chunks"),
+    ("LLM", "Qwen 2.5 7B - local CPU"),
+    ("retrieval", "bge-small + bge-reranker"),
+    ("API cost", "$0.00"),
+]), unsafe_allow_html=True)
 
 with st.sidebar:
     st.header("Run the workflow")
@@ -147,11 +158,56 @@ pipe = load_json(OUT / f"pipeline_{slug}.json")
 rt = load_json(OUT / f"redteam_{slug}.json")
 ev = load_json(OUT / f"eval_{slug}.json")
 
+# Stage stepper: where this scope sits in the end-to-end workflow.
+_phases_running = st.session_state.get("launched_phases", "") if running else ""
+
+
+def _state(done: bool, key: str) -> str:
+    if running and key in _phases_running:
+        return "active"
+    return "done" if done else "pending"
+
+
+st.markdown(ui_theme.stepper([
+    ("1 · Discover EPICs", "scopes derived from the repository",
+     _state(bool(epics and epics.get("items")), "discover")),
+    ("2 · Generate", "FR → TR → scenarios → cases, citation-gated",
+     _state(bool(pipe and any(k.startswith("cases[") for k in pipe.get("stages", {}))),
+            "generation")),
+    ("3 · Red-team", "critique → refine, lift measured",
+     _state(bool(rt) and all(e["reports"] for e in rt.get("artifacts", {}).values()),
+            "redteam")),
+    ("4 · Evaluate", "traceability · blind judge · human",
+     _state(bool(ev and (ev.get("judge") or ev.get("traceability"))), "eval")),
+]), unsafe_allow_html=True)
+
 tab_flow, tab_retr, tab_art, tab_rt, tab_eval = st.tabs(
     ["Live workflow", "Retrieval explorer", "Artifacts", "Red-team", "Evaluation"])
 
 # --------------------------------------------------------------------- live workflow
 with tab_flow:
+    cards = [ui_theme.kpi("Indexed chunks", f"{index_count():,}", "cyan")]
+    if pipe and pipe.get("stages"):
+        stages = pipe["stages"].values()
+        kept = sum(len(s["items"]) for s in stages)
+        dropped = sum(s["dropped"] for s in stages)
+        gaps_n = sum(len(s["gaps"]) for s in stages)
+        cards += [
+            ui_theme.kpi("Artifacts kept", str(kept), "blue"),
+            ui_theme.kpi("Dropped by grounding gate", str(dropped),
+                         "green" if dropped == 0 else "amber"),
+            ui_theme.kpi("Spec gaps surfaced", str(gaps_n), "amber"),
+        ]
+    if rt:
+        scored = [x for x in rt["artifacts"].values() if x["reports"]]
+        if scored:
+            b = sum(x["reports"][0]["score"] for x in scored) / len(scored)
+            a = sum(x["reports"][-1]["score"] for x in scored) / len(scored)
+            cards.append(ui_theme.kpi(
+                "Critic lift", f"{a - b:+.3f}", "green" if a >= b else "red",
+                f"{b:.2f} &rarr; {a:.2f} · {len(scored)}/{len(rt['artifacts'])} critiqued"))
+    st.markdown(ui_theme.kpi_row(cards), unsafe_allow_html=True)
+
     g, r, e = st.columns(3)
     with g:
         st.subheader("1. Grounded generation")
@@ -171,8 +227,9 @@ with tab_flow:
                 counts[a["status"]] = counts.get(a["status"], 0) + 1
                 scored += bool(a["reports"])
             st.write(f"{scored}/{len(rt['artifacts'])} artifacts critiqued")
-            for status, n in sorted(counts.items()):
-                st.write(f"- {status}: {n}")
+            st.markdown(" ".join(f"{ui_theme.status_pill(s)} &times; {n}"
+                                 for s, n in sorted(counts.items())),
+                        unsafe_allow_html=True)
         else:
             st.write("Not run yet for this scope.")
     with e:
@@ -228,6 +285,13 @@ with tab_art:
                 if "case_type" in it:
                     label += f"  [{it['case_type']}]"
                 with st.expander(label):
+                    meta_pills = []
+                    if it.get("track"):
+                        meta_pills.append(ui_theme.status_pill(it["track"]))
+                    if it.get("case_type"):
+                        meta_pills.append(ui_theme.status_pill(it["case_type"]))
+                    if meta_pills:
+                        st.markdown(" ".join(meta_pills), unsafe_allow_html=True)
                     body = it.get("statement") or it.get("description") or ""
                     if body:
                         st.write(body)
