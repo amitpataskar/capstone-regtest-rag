@@ -9,7 +9,7 @@ The structured-output layer should validate `items` against the Pydantic schemas
 """
 from __future__ import annotations
 
-PROMPT_VERSION = "v0.3.0"  # reasoning-aware
+PROMPT_VERSION = "v0.4.0"  # v0.3.0 reasoning-aware writers + critic; v0.4.0 adds the groundedness judge
 
 SYSTEM = (
     "You are a meticulous QA/requirements analyst working strictly from grounding context. "
@@ -128,6 +128,25 @@ Output JSON ONLY:
    "critiques": [ {{ "lens": "grounding|coverage|contradiction", "severity": "low|medium|high",
                     "issue": "...", "evidence": "quote or 'missing'", "suggestion": "..." }} ],
    "score": 0.0, "passed": false }}
+"""
+
+JUDGE_PROMPT = """You are an impartial GROUNDEDNESS judge. You did not write this artifact.
+Decide whether every factual claim in it is supported by the evidence passages below - the ONLY
+admissible support. Be strict: an unsupported number, code, rule, or obligation is a failure.
+
+Artifact:
+{artifact_json}
+
+Evidence passages:
+{evidence}
+
+Steps: (1) list the artifact's factual claims; (2) mark each supported or unsupported by the
+evidence; (3) give the verdict.
+Output JSON ONLY:
+{{ "reasoning": "1-3 sentences on what you checked",
+   "unsupported_claims": ["each unsupported claim, verbatim"],
+   "groundedness": 0.0,
+   "verdict": "grounded|partially_grounded|ungrounded" }}
 """
 
 REFINE_PROMPT = """Artifact:

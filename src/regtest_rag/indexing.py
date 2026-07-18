@@ -54,6 +54,17 @@ class VectorStore:
         )
         return len(chunks)
 
+    def get_chunks(self, chunk_ids: List[str]) -> List[SourceChunk]:
+        """Fetch chunks by exact id (citation verification: does the cited chunk exist,
+        and does the quoted text actually appear in it?)."""
+        if not chunk_ids:
+            return []
+        res = self.collection.get(ids=chunk_ids, include=["documents", "metadatas"])
+        return [SourceChunk(chunk_id=cid, source=meta.get("source", ""),
+                            track=meta.get("track", ""), doc_path=meta.get("doc_path", ""),
+                            text=doc, metadata={"section": meta.get("section", "")})
+                for cid, doc, meta in zip(res["ids"], res["documents"], res["metadatas"])]
+
     def query(self, text: str, top_k: int, track: str | None = None) -> List[RetrievedChunk]:
         """Stage-1 retrieval: embed the query and fetch the top_k nearest chunks by cosine.
         `track` optionally restricts recall to one grounding layer ("regulatory" |
