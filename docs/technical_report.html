@@ -219,7 +219,21 @@ before critique.</p>
 layer: the 60/40 context blend guarantees regulatory chunks are <i>in context</i> but not that
 they are the best <i>citation</i>. Regulatory-flavoured scopes (e.g. Regulation&nbsp;E error
 resolution) and track-aware artifact tagging are the identified tuning path.</p>
-<h3>7.4 Runtime reality</h3>
+<h3>7.4 Artifact redundancy (no cross-artifact novelty gate)</h3>
+<p>Roughly nine of the fifteen artifacts restate variants of one dominant fact (the "100% of
+profiles loaded and validated before go-live" cutover constraint), citing the same source
+chunk eight times. Three causes, all diagnosed: the run capped scenario generation at the
+first two requirements, which happened to be near-duplicate functional/technical restatements
+of the same constraint — so the whole downstream tree amplified one fact while the genuinely
+varied requirements (sanctions, activation criteria, SEC rejection, reconciliation) received
+no scenarios; writers never see sibling artifacts, so nothing deduplicates horizontally; and
+vertical restatement (scenario echoes its requirement) is by design — the traceability spine —
+which masks the horizontal problem. Refinement also occasionally leaked meta-commentary into
+artifact text and once inverted an edge case's meaning. Fixes identified: a cross-artifact
+near-duplicate gate at each writer stage, sibling-aware prompts ("already covered — do not
+restate"), and widening the scenario funnel across all requirements (a budget dial, not a
+design change).</p>
+<h3>7.5 Runtime reality</h3>
 <p>Local 7B CPU inference costs 5–12 minutes per call; output breadth is bounded by the
 per-call token budget (a documented dial, not a defect). The stage-resumable design and the
 GUI's run interlock (which refuses to start a second model-loading process while one is
@@ -237,6 +251,8 @@ Execution: eight numbered commands in the README, or a single end-to-end driver,
 <li>Median-of-three critic voting; larger judge via capped API fallback for score reliability.</li>
 <li>Contradiction-oriented retrieval to catch cross-document conflicts (&sect;7.2).</li>
 <li>Regulatory-flavoured scopes and track-aware tagging for citation balance (&sect;7.3).</li>
+<li>Cross-artifact novelty gate and sibling-aware writer prompts to eliminate horizontal
+redundancy; scenario funnel widened across all requirements (&sect;7.4).</li>
 <li>Stretch (designed, not built): synthetic NACHA test data plus a deterministic simulator
 with seeded-defect detection; a second corpus to demonstrate domain-agnosticism.</li>
 </ul>
