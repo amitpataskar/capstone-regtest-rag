@@ -55,11 +55,19 @@ class LLM:
     def _load(self):
         if self._model is None:
             from llama_cpp import Llama
-            self._model = Llama(
-                model_path=self.cfg["model_path"],
-                n_ctx=int(self.cfg.get("n_ctx", 8192)),
-                verbose=False,
-            )
+            try:
+                self._model = Llama(
+                    model_path=self.cfg["model_path"],
+                    n_ctx=int(self.cfg.get("n_ctx", 8192)),
+                    verbose=False,
+                )
+            except ValueError as exc:
+                raise RuntimeError(
+                    f"Could not load the LLM from {self.cfg['model_path']}. If the file "
+                    "exists, this is usually memory pressure — most often ANOTHER pipeline "
+                    "run is already holding the model on this machine. Wait for it to "
+                    "finish, then re-run this stage; every stage resumes from persisted "
+                    "state, so nothing is lost.") from exc
         return self._model
 
     def complete_text(self, system: str, prompt: str, max_tokens: int | None = None) -> str:

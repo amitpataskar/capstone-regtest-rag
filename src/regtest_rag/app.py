@@ -67,6 +67,24 @@ def proc_running() -> bool:
     return proc is not None and proc.poll() is None
 
 
+EXTERNAL_RUN_WINDOW_S = 900     # a state file untouched this long means no run is active
+
+
+def external_run_active(slug: str) -> bool:
+    """True when a pipeline run NOT launched by this UI looks active for this scope
+    (its state file was written recently). Two concurrent runs would compete for the
+    machine's memory and the second model load would fail — so the UI refuses to race."""
+    if proc_running():
+        return False
+    for name in (f"pipeline_{slug}.json", f"redteam_{slug}.json", f"eval_{slug}.json"):
+        try:
+            if time.time() - (OUT / name).stat().st_mtime < EXTERNAL_RUN_WINDOW_S:
+                return True
+        except OSError:
+            continue
+    return False
+
+
 def launch(scope: str, phases: str):
     log_path = OUT / "ui_run.log"
     handle = open(log_path, "a", encoding="utf-8")
@@ -136,18 +154,24 @@ with st.sidebar:
             st.rerun()
     else:
         st.caption("Each phase is resumable - re-running skips completed work.")
+        clear = True
+        if external_run_active(slug):
+            st.warning("A pipeline run outside this UI looks active for this scope "
+                       "(state updated in the last 15 min). A second run would compete "
+                       "for memory and its model load would fail.")
+            clear = st.checkbox("Launch anyway - I'm sure nothing is running")
         if st.button("Run END-TO-END (generation -> red-team -> eval)",
-                     disabled=not allowed, use_container_width=True):
+                     disabled=not allowed or not clear, use_container_width=True):
             launch(scope, "generation,redteam,eval"); st.rerun()
         c1, c2, c3 = st.columns(3)
-        if c1.button("Generate", disabled=not allowed):
+        if c1.button("Generate", disabled=not allowed or not clear):
             launch(scope, "generation"); st.rerun()
-        if c2.button("Red-team"):
+        if c2.button("Red-team", disabled=not clear):
             launch(scope, "redteam"); st.rerun()
-        if c3.button("Evaluate"):
+        if c3.button("Evaluate", disabled=not clear):
             launch(scope, "eval"); st.rerun()
         if st.button("Discover EPICs from the engagement repository",
-                     use_container_width=True):
+                     disabled=not clear, use_container_width=True):
             launch(scope, "discover"); st.rerun()
     auto = st.toggle("Auto-refresh while running", value=True)
     st.divider()

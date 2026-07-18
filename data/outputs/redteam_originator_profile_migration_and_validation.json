@@ -483,12 +483,40 @@
           }
         ]
       },
-      "reports": [],
+      "reports": [
+        {
+          "target_id": "TR-06",
+          "artifact_type": "technical_requirement",
+          "round": 1,
+          "score": 0.5,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not cite specific evidence for the reconciliation of 'submitted vs settled' and 'processed vs screened' transactions.",
+              "suggestion": "Add a citation from the context, such as [engagement: migration_overview] or [engagement: originator_profile_spec]."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not specify the process for reconciling 'submitted vs settled' and 'processed vs screened' transactions.",
+              "suggestion": "Define the steps or process for reconciliation, including who performs it and how often."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not provide enough detail to ensure it aligns with the requirements.",
+              "suggestion": "Ensure the reconciliation process is detailed and aligns with the context."
+            }
+          ],
+          "passed": false
+        }
+      ],
       "refinements": [],
       "rounds_used": 0,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "needs_refine"
     },
     "SC-FR-01-01": {
       "artifact_type": "scenario",
@@ -993,6 +1021,7 @@
     "TR-02.critique1": 307.4,
     "TR-03.critique1": 563.4,
     "TR-04.critique1": 269.4,
-    "TR-05.critique1": 434.3
+    "TR-05.critique1": 434.3,
+    "TR-06.critique1": 330.1
   }
 }
