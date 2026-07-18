@@ -551,12 +551,40 @@
         ],
         "cases": []
       },
-      "reports": [],
+      "reports": [
+        {
+          "target_id": "SC-FR-01-01",
+          "artifact_type": "scenario",
+          "round": 1,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact does not cite the specific requirement that 100% of originator profiles must be loaded and validated before go-live.",
+              "suggestion": "Add a citation to the specific requirement from the context, such as 'engagement: cutover_constraints' chunk N2."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not specify the validation criteria for originator profiles.",
+              "suggestion": "Include details on what validation steps are performed, such as checking for correct format, accuracy of data, and compliance with regulatory requirements."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict any part of the context, but it does not provide enough detail to ensure full compliance.",
+              "suggestion": "Ensure that the validation process aligns with the regulatory requirements and the specific validation steps mentioned in the context."
+            }
+          ],
+          "passed": false
+        }
+      ],
       "refinements": [],
       "rounds_used": 0,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "needs_refine"
     },
     "SC-TR-01-01": {
       "artifact_type": "scenario",
@@ -1022,6 +1050,7 @@
     "TR-03.critique1": 563.4,
     "TR-04.critique1": 269.4,
     "TR-05.critique1": 434.3,
-    "TR-06.critique1": 330.1
+    "TR-06.critique1": 330.1,
+    "SC-FR-01-01.critique1": 307.8
   }
 }

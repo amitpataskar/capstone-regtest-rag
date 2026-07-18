@@ -100,11 +100,15 @@ def launch(scope: str, phases: str):
     st.session_state.launched_phases = phases
 
 
-def tail(path: Path, n: int = 40) -> str:
+def latest_log_section(path: Path, n: int = 40) -> str:
+    """Only the most recent launch's output — old runs' errors must not haunt the view."""
     try:
-        return "\n".join(path.read_text(encoding="utf-8", errors="replace").splitlines()[-n:])
+        text = path.read_text(encoding="utf-8", errors="replace")
     except OSError:
         return "(no log yet)"
+    if "===== UI launch" in text:
+        text = "===== UI launch" + text.rsplit("===== UI launch", 1)[-1]
+    return "\n".join(text.splitlines()[-n:]) or "(no log yet)"
 
 
 # ----------------------------------------------------------------------------- layout
@@ -269,9 +273,27 @@ with tab_flow:
         else:
             st.write("Not run yet for this scope.")
     st.divider()
-    st.subheader("Live run log")
+    head_col, clear_col = st.columns([5, 1])
+    head_col.subheader("Live run log")
     log_path = Path(st.session_state.get("log_path", OUT / "ui_run.log"))
-    st.code(tail(log_path), language="text")
+    if clear_col.button("Clear log", disabled=running,
+                        help="Remove output from previous runs"):
+        try:
+            log_path.write_text("", encoding="utf-8")
+        except OSError:
+            pass
+        st.rerun()
+    section = latest_log_section(log_path)
+    failed_load = ("Failed to load model" in section or "Could not load the LLM" in section)
+    if failed_load and not running:
+        st.error("The last launch could not load the local LLM — almost always because "
+                 "another pipeline run was already using the machine's memory. Wait for "
+                 "the active run to finish, then launch again: every stage resumes from "
+                 "saved state, so nothing was lost.")
+        with st.expander("Show technical log"):
+            st.code(section, language="text")
+    else:
+        st.code(section, language="text")
     if running:
         st.caption("Refreshing every few seconds while the run is active...")
 
