@@ -47,12 +47,40 @@
           }
         ]
       },
-      "reports": [],
+      "reports": [
+        {
+          "target_id": "FR-01",
+          "artifact_type": "functional_requirement",
+          "round": 1,
+          "score": 0.75,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact states 'All originator profiles must be loaded and validated before the go-live date to ensure correct settlement posting in CoreOne and to meet regulatory requirements.' However, the context does not explicitly mention regulatory requirements as a reason for loading and validating profiles.",
+              "suggestion": "Add a citation from the Federal Register 2026-11140 or another relevant regulatory document to support the regulatory requirement claim."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not specify what happens if less than 100% of originator profiles are loaded and validated before go-live. There is no mention of a fallback plan or what constitutes a failure.",
+              "suggestion": "Include a statement on the consequences of not meeting the 100% requirement, such as a fallback plan or the impact on the go-live date."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not provide a specific timeframe for the go-live date, which is implied in the context.",
+              "suggestion": "Specify a go-live date or a timeframe for the go-live date to align with the context."
+            }
+          ],
+          "passed": false
+        }
+      ],
       "refinements": [],
       "rounds_used": 0,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "needs_refine"
     },
     "TR-01": {
       "artifact_type": "technical_requirement",
@@ -819,5 +847,7 @@
       "status": "pending"
     }
   },
-  "timings_s": {}
+  "timings_s": {
+    "FR-01.critique1": 370.0
+  }
 }

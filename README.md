@@ -157,8 +157,17 @@ python scripts/generate_tests.py --scope "Originator profile migration and valid
 python scripts/generate_tests.py --scope "Originator profile migration and validation" --stage cases
 python scripts/generate_tests.py --scope "Originator profile migration and validation" --stage report
 
-# 4. evaluation harness (final submission)
-python scripts/run_eval.py
+# 4. red-team critique -> refine loop (requires the GGUF model; resumable, kill-safe)
+python scripts/run_redteam.py --scope "Originator profile migration and validation" --stage auto
+
+# 5. evaluation: deterministic traceability + blind LLM-judge + human calibration sheet
+python scripts/run_eval.py --scope "Originator profile migration and validation" --stage auto
+
+# 6. OR run everything end-to-end with one command
+python scripts/run_pipeline.py --scope "Originator profile migration and validation"
+
+# 7. GUI: run any phase from the browser and watch artifacts/scores appear live
+streamlit run src/regtest_rag/app.py
 ```
 
 Pre-generated evidence from our runs is already in `data/outputs/` (see next section), so the
@@ -195,8 +204,13 @@ citation-resolution audit of all 15 generated artifacts. The formal Ragas/TruLen
 LLM-as-judge evaluation is scaffolded (`evaluation.py`, `run_eval.py`) and scheduled for the
 final submission.
 
-**Stubs (final submission):** `red_team.py` (critic + refine loop), `evaluation.py` /
-`run_eval.py` (Ragas/TruLens), `app.py` (Streamlit demo), `stretch_nacha.py` (stretch).
+**Slice 3 — red-team + evaluation + GUI (implemented; final numbers being measured):**
+`red_team.py` (multi-lens critic + threshold-gated refine loop, citation-gated rewrites),
+`run_redteam.py` (stage-resumable runner, state persisted after every model call),
+`evaluation.py` / `run_eval.py` (deterministic citation traceability, blind LLM-judge with
+before/after sets, human-calibration sheet), `run_pipeline.py` (one-command end-to-end),
+`app.py` (Streamlit GUI: run each phase and watch artifacts, critic scores, and evaluation
+metrics update live). Remaining stub: `stretch_nacha.py` (declared stretch scope).
 
 ## 8. Known limitations (honest, logged)
 
