@@ -12,10 +12,13 @@ SPEC = ("Every originator must have a valid Company ID (10-char NACHA), company 
 
 
 class FakeStore:
+    """Mimics VectorStore.get_chunks, including Chroma's rejection of duplicate ids."""
     def __init__(self, chunks):
         self.chunks = {c.chunk_id: c for c in chunks}
 
     def get_chunks(self, ids):
+        if len(ids) != len(set(ids)):
+            raise ValueError("Expected IDs to be unique")     # Chroma DuplicateIDError
         return [self.chunks[i] for i in ids if i in self.chunks]
 
 
@@ -37,6 +40,14 @@ class FakeLLM:
 
     def complete_text(self, system, prompt, max_tokens=None):
         return self.texts.pop(0)
+
+
+def test_traceability_dedupes_repeated_chunk_citations():
+    art = {"id": "TR-04", "statement": "x",
+           "citations": [{"source": "s", "chunk_id": "c1", "quote": "Every originator"},
+                         {"source": "s", "chunk_id": "c1", "quote": "authorised SEC codes"}]}
+    t = evaluation.traceability(art, STORE)      # must not raise on the duplicate id
+    assert t["traceable"] is True and t["n_chunk_found"] == 2
 
 
 def test_traceability_good_citation():

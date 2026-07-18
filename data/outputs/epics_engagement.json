@@ -1,0 +1,92 @@
+{
+  "track": "techno-functional",
+  "reasoning": "The EPICs are derived from the major migration capabilities and workstreams described in the repository, focusing on the most critical aspects of the migration process.",
+  "gaps": [
+    {
+      "issue": "The timing and handling of unauthorised returns (R10) are not specified.",
+      "kind": "missing",
+      "sources": [
+        "[returns_noc_spec]"
+      ]
+    }
+  ],
+  "dropped": 0,
+  "items": [
+    {
+      "id": "EPIC-01",
+      "title": "Migrate Originator Profiles and Limits",
+      "scope_statement": "Ensure all originator profiles and limits are correctly migrated to ACH-Hub.",
+      "description": "This EPIC covers the migration of originator profiles, including daily limits and settlement accounts, to ensure accurate processing and risk management.",
+      "citations": [
+        {
+          "source": "engagement: originator_profile_spec",
+          "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::0",
+          "quote": "Defines the originator master data loaded into ACH-Hub before Horizon Weekend."
+        }
+      ]
+    },
+    {
+      "id": "EPIC-02",
+      "title": "Ensure Proper ACH File Format Translation",
+      "scope_statement": "Verify the translation of ACH file formats from PaymentCenter to ACH-Hub.",
+      "description": "This EPIC ensures that ACH files produced by PaymentCenter are correctly translated to the format required by ACH-Hub, maintaining data integrity.",
+      "citations": [
+        {
+          "source": "engagement: nacha_format_mapping_spec",
+          "chunk_id": "data\\knowledge\\engagement\\nacha_format_mapping_spec.md::0",
+          "quote": "Both platforms produce standard NACHA files (94-character records), but dialect details differ and must be translated so ACH-Hub accepts CCB-origin files."
+        }
+      ]
+    },
+    {
+      "id": "EPIC-03",
+      "title": "Validate Reconciliation Processes",
+      "scope_statement": "Test the reconciliation of submitted vs. settled entries, processed vs. screened entries, and returns/NOCs.",
+      "description": "This EPIC ensures that the reconciliation processes are accurate and complete, verifying that all entries are properly accounted for and that discrepancies are logged.",
+      "citations": [
+        {
+          "source": "engagement: reconciliation_spec",
+          "chunk_id": "data\\knowledge\\engagement\\reconciliation_spec.md::0",
+          "quote": "1. **Submitted vs settled** \u2014 entries submitted to the network reconcile to settlement postings in CoreOne."
+        },
+        {
+          "source": "engagement: reconciliation_spec",
+          "chunk_id": "data\\knowledge\\engagement\\reconciliation_spec.md::0",
+          "quote": "2. **Processed vs screened** \u2014 every processed entry must have passed ScreenGuard (sanctions) and AlertWatch (AML). Counts must match daily."
+        },
+        {
+          "source": "engagement: reconciliation_spec",
+          "chunk_id": "data\\knowledge\\engagement\\reconciliation_spec.md::0",
+          "quote": "3. **Returns/NOC applied** \u2014 returns and NOCs reconcile to originator notifications."
+        }
+      ]
+    },
+    {
+      "id": "EPIC-04",
+      "title": "Test Same-Day Settlement Windows",
+      "scope_statement": "Ensure same-day settlement windows are correctly implemented and processed.",
+      "description": "This EPIC tests the submission deadlines and settlement times for same-day windows to ensure timely and accurate processing.",
+      "citations": [
+        {
+          "source": "engagement: same_day_settlement_spec",
+          "chunk_id": "data\\knowledge\\engagement\\same_day_settlement_spec.md::0",
+          "quote": "Entries submitted before a window's deadline settle that day; after the last deadline they roll to the next processing day."
+        }
+      ]
+    },
+    {
+      "id": "EPIC-05",
+      "title": "Handle Unauthorised Returns",
+      "scope_statement": "Test the handling of unauthorised returns (R10) and the timing for client notification.",
+      "description": "This EPIC ensures that unauthorised returns are correctly routed and that clients are notified within the required timeframe.",
+      "citations": [
+        {
+          "source": "engagement: returns_noc_spec",
+          "chunk_id": "data\\knowledge\\engagement\\returns_noc_spec.md::0",
+          "quote": "R10 | Customer advises unauthorised | Originator \u2014 **timing/handling not yet specified**"
+        }
+      ]
+    }
+  ],
+  "elapsed_s": 707.9
+}

@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>RegTest-RAG — Technical Report</title>
+<style>
+  @page { size: A4; margin: 22mm 18mm; }
+  body { font-family: Georgia, 'Times New Roman', serif; color: #1a2333; font-size: 11pt;
+         line-height: 1.5; max-width: 175mm; margin: 0 auto; }
+  h1 { font-size: 22pt; margin: 0 0 2pt 0; }
+  h2 { font-size: 14pt; border-bottom: 1.5pt solid #1a2333; padding-bottom: 3pt;
+       margin-top: 22pt; page-break-after: avoid; }
+  h3 { font-size: 11.5pt; margin-top: 14pt; page-break-after: avoid; }
+  .subtitle { font-size: 12pt; color: #444; margin-bottom: 2pt; }
+  .meta { font-size: 9.5pt; color: #555; margin-bottom: 18pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 9.5pt; margin: 8pt 0;
+          font-family: Arial, Helvetica, sans-serif; page-break-inside: avoid; }
+  th, td { border: 0.5pt solid #9aa4b2; padding: 4pt 6pt; text-align: left; vertical-align: top; }
+  th { background: #eef1f5; }
+  code, .mono { font-family: Consolas, 'Courier New', monospace; font-size: 9.5pt; }
+  .pipeline { font-family: Consolas, monospace; font-size: 9pt; background: #f4f6f9;
+              border: 0.5pt solid #cfd6df; padding: 8pt 10pt; white-space: pre; overflow-x: auto; }
+  .kpi { background: #f4f6f9; border-left: 3pt solid #24518f; padding: 6pt 10pt; margin: 10pt 0; }
+  .footnote { font-size: 9pt; color: #555; }
+  ul, ol { margin: 6pt 0 6pt 18pt; padding: 0; }
+  li { margin-bottom: 3pt; }
+</style>
+</head>
+<body>
+
+<h1>RegTest-RAG</h1>
+<div class="subtitle">A grounded, measured, self-correcting engine for generating
+regulation-traceable ACH-migration test suites</div>
+<div class="meta">Technical Report — Final Submission · Amit Pataskar ·
+upGrad "Bring Your Own Capstone" — Generative AI ·
+Repository: github.com/amitpataskar/capstone-regtest-rag</div>
+
+<h2>1. Executive summary</h2>
+<p>Bank ACH-platform migrations must be tested against dense payments regulation and the
+bank's own migration specifications. Today analysts do this by hand: slow, inconsistent, and
+weakest on the edge cases that cause conversion failures. RegTest-RAG generates the test
+assets instead — functional requirements, technical requirements, scenarios and test cases —
+with three properties a chatbot cannot offer: <b>every artifact must cite the exact source
+passage that justifies it (enforced in code, not requested in a prompt)</b>; <b>a red-team
+critique&rarr;refine loop self-corrects the output and its effect is measured</b>; and
+<b>hallucination is quantified by independent evaluation nets, not assumed away</b>.</p>
+<div class="kpi"><b>Headline measured results.</b>
+(1)&nbsp;Corpus engineering lifted baseline retrieval MRR 0.792&rarr;0.917 (+16%); the mandatory
+cross-encoder reranker rescued 3 of 4 hard-paraphrase misses (hit-rate@6 20%&rarr;80%).
+(2)&nbsp;A full generation run produced 15 artifacts with zero grounding-gate rejections, 100%
+citation resolution, and 11 genuine specification gaps surfaced.
+(3)&nbsp;The red-team loop lifted mean critic score 0.560&rarr;0.593 on final rounds and
+0.560&rarr;<b>0.700 (+0.140)</b> on best-refined versions; 3 of 15 artifacts crossed the 0.80
+pass bar. (4)&nbsp;Evaluation: {{EVAL_SUMMARY}}</div>
+
+<h2>2. Business problem and objectives</h2>
+<p>When one bank absorbs another's ACH platform ("Project Horizon", the fictional engagement
+used here), every migrated behaviour — originator profiles, SEC-code authorisation, exposure
+limits, returns, notifications of change, settlement windows, Regulation&nbsp;E error
+resolution — must be verified against (a) US payments regulation and (b) the engagement's own
+specifications. The manual approach costs weeks per scope, varies by analyst, and provides no
+audit trail from test to rule. Objectives: reduce weeks to hours; make every test auditable to
+its source clause; surface specification defects early; and measure — not assert — output
+trustworthiness.</p>
+<p><b>Why this needs generative AI.</b> Turning regulatory prose and messy specifications into
+business-contextual test conditions is unstructured reasoning over unstructured text — not a
+deterministic transform. Retrieval-augmented generation keeps that reasoning grounded in, and
+citable to, the actual source. The engineering value is the system around the model: a plain
+chatbot cannot hold this corpus, cites nothing, and has an unknown error rate.</p>
+
+<h2>3. Data: two grounding layers, both shipped in the repository</h2>
+<table>
+<tr><th>Layer</th><th>Contents</th><th>Provenance / licence</th></tr>
+<tr><td>A — Regulatory (real, public)</td><td>17 files: eCFR XML for Regulations E, CC, J and
+DD; CFPB Regulation&nbsp;E pages with official interpretations (HTML); Federal Reserve Operating
+Circular&nbsp;4 (PDF); 8 Federal Register ACH rules/notices (PDF)</td>
+<td>US Government public-domain works and freely published material; per-file log in
+<code>data/corpus/MANIFEST.md</code> and <code>LICENCES.md</code>. The paywalled NACHA
+Operating Rules book is excluded by design.</td></tr>
+<tr><td>B — Engagement KB (synthetic)</td><td>12 fictional "Project Horizon" documents
+(migration overview, system landscape, six specifications, journey notes, cutover constraints,
+glossary, meeting excerpt)</td>
+<td>Authored for this project; no real client data, no PII. Includes deliberately
+<b>seeded defects</b> (e.g. a $250,000 default daily limit in one document vs a $200,000
+small-business limit in another) excluded from the index's answer material, so defect
+<i>detection</i> can be measured.</td></tr>
+</table>
+<p>The corpus is configuration, not code: <code>settings.yaml</code> lists source folders,
+each tagged with a grounding <i>track</i> (regulatory / techno-functional). Re-pointing the
+engine at a different domain is a folder swap plus one index rebuild.</p>
+
+<h2>4. System architecture</h2>
+<div class="pipeline">Layer 1  ENGINE      parse -&gt; cleanse -&gt; semantic overlapping chunk -&gt; embed (BGE) -&gt; Chroma index
+                  -&gt; two-stage retrieval (top-20 recall + cross-encoder rerank to 6)
+                  -&gt; deterministic guardrails -&gt; EPIC discovery / writer agents (local Qwen 2.5 7B)
+                  -&gt; red-team critic -&gt; threshold-gated refine loop -&gt; evaluation nets
+Layer 2  KNOWLEDGE   pluggable corpus folders (real regulation + synthetic engagement KB)
+Layer 3  STANDARD    NACHA formats / SEC / return / NOC codes (reserved for stretch execution)</div>
+<p>All models run locally on CPU (embedder <span class="mono">bge-small-en-v1.5</span>,
+reranker <span class="mono">bge-reranker-base</span>, generator Qwen&nbsp;2.5&nbsp;7B Instruct
+GGUF 4-bit) — zero API cost and no data leaving the machine, a deliberate stance for a
+banking-adjacent domain. A Streamlit GUI runs every phase and renders progress live from the
+pipeline's persisted state files; the CLI and GUI share one code path.</p>
+
+<h2>5. Methodology and interim measurements</h2>
+<h3>5.1 Corpus engineering — where the largest lift came from</h3>
+<p>Documents are parsed by type, cleansed conservatively (hyphenation repair, whitespace
+normalisation) while preserving paragraph boundaries, then chunked <i>semantically</i>: whole
+paragraphs packed to ~1,800 characters with a ~200-character overlap tail, never crossing a
+section boundary once a chunk has substance. The v2 "one topic per chunk" rule came from a
+diagnosed failure: v1 packed a returns table and the NOC section into one chunk, the table
+dominated the embedding, and recall silently failed. The chunking fix alone lifted MRR
+0.792&rarr;0.917 (+16%) — more than any model choice.</p>
+<h3>5.2 Two-stage retrieval, measured — including a diagnosed null result</h3>
+<p>The first measurement showed <b>+0% reranker uplift</b> — a null result, investigated
+rather than hidden: 6 of 8 queries were already rank-1 (ceiling effect), and the one real miss
+was a stage-1 <i>recall</i> failure the reranker could never fix. The investigation produced
+the chunking fix, track-filtered retrieval (a 4,859-chunk regulatory layer no longer drowns a
+22-chunk engagement layer), and a harder 15-query evaluation set with low-keyword-overlap
+paraphrases. Result: on hard paraphrases the reranker rescued 3 of 4 bi-encoder misses
+(hit-rate@6 20%&rarr;80%, MRR +20% relative); overall MRR 0.689&rarr;0.702, ceiling-limited,
+with one honest counter-case (an easy query demoted 1&rarr;3) logged.</p>
+<h3>5.3 Grounded generation with enforced citations</h3>
+<p>Every writer prompt (versioned; v0.5.0 at submission) embeds a five-step evidence protocol
+— extract facts with sources, gap-check for contradictions, derive only what is supported,
+cite verbatim, self-check — and returns a JSON envelope <span class="mono">{reasoning, items,
+gaps}</span>. Output is parsed defensively, retried once on malformed JSON, validated against
+typed schemas, and <b>dropped and counted</b> (never silently repaired) if invalid. The
+grounding gate resolves each citation's verbatim quote back to an actually-retrieved chunk and
+stamps its chunk id; an artifact with no resolvable citation is discarded. Identity fields are
+assigned in code — a 7B model happily echoes a prompt's example IDs.</p>
+<p><b>Measured run</b> (scope "Originator profile migration and validation"): 15 artifacts —
+1 functional requirement, 6 technical requirements, 2 scenarios, 6 test cases with exact
+happy/unhappy/edge coverage — <b>zero dropped</b>, all citations resolved, and the
+<span class="mono">gaps</span> field surfaced <b>11 genuine specification defects</b>
+(missing validation criteria, undefined consequences, absent rollback detail). ~46 minutes of
+CPU inference via a stage-resumable runner that persists state after every model call —
+a design forced by observed external termination of long processes on the shared machine, and
+the reason no failure in this project ever cost more than one in-flight call.</p>
+<h3>5.4 EPIC discovery — the repository as the entry point</h3>
+<p>A discovery agent samples one representative passage per engagement document and derives
+4–8 testable EPICs, each citation-gated like every other artifact. The workflow therefore
+starts from the repository itself: discover scopes &rarr; pick one &rarr; generate &rarr;
+red-team &rarr; evaluate. <b>Measured:</b> a single call derived 5 EPICs from the 12-document
+repository (zero dropped by the citation gate), spanning profile/limit migration, NACHA
+dialect translation, reconciliation, Same-Day settlement windows and unauthorised-return
+handling — the last proposed because the discovery agent's own gap-check flagged the returns
+specification's R10 timing as unspecified and converted that gap into a testable scope.</p>
+<h3>5.5 Red-team critique &rarr; refine loop</h3>
+<p>A single critic examines each artifact through three lenses — grounding, coverage,
+contradiction — reasons per lens, then scores 0..1. Artifacts under the 0.80 threshold enter a
+refine loop (maximum two rounds); a refined artifact must re-resolve its citations against
+context or the rewrite is rejected. Critic identity fields, score clamping and the pass verdict
+are computed in code from the configured threshold, never taken from the model.</p>
+
+<h2>6. Results</h2>
+<h3>6.1 Lift from red-teaming (headline)</h3>
+<table>
+<tr><th>Measure</th><th>Before (round-1 mean)</th><th>After</th><th>Lift</th></tr>
+<tr><td>Final-round critic score (15 artifacts)</td><td>0.560</td><td>0.593</td><td>+0.033</td></tr>
+<tr><td>Best-refined-version critic score</td><td>0.560</td><td><b>0.700</b></td><td><b>+0.140</b></td></tr>
+</table>
+<p>3 of 15 artifacts crossed the 0.80 pass bar, each via a single refine round, each from
+0.50. The loop produced 129 substantive critiques (grounding 45, coverage 42, contradiction
+42) across 69 model calls (~6.6 hours of CPU inference). The distance between the two lift
+figures is itself a finding — see &sect;7.1.</p>
+<h3>6.2 Evaluation nets</h3>
+<p>{{EVAL_SECTION}}</p>
+
+<h2>7. Honest limitations and diagnosed failures</h2>
+<h3>7.1 Critic score volatility (measured)</h3>
+<p>The 7B critic writes genuinely useful critiques, but its <i>absolute scores</i> are noisy:
+it twice re-scored a previously-0.75 artifact at 0.0, and once issued contradictory demands
+across rounds (add a field it elsewhere called unsupported). This is why the final-round lift
+(+0.033) understates the best-version lift (+0.140). Documented mitigation for future work:
+median of three critic calls per score, and separating "critique quality" from "score
+reliability" when sizing the judge model.</p>
+<h3>7.2 The seeded contradiction survived both nets</h3>
+<p>The planted $250k/$200k limit conflict was caught by neither generation's gap-check nor the
+critic, for a diagnosed shared cause: the two conflicting documents never co-occurred in one
+retrieved context window. Edge-case generation did independently touch the $200,000 boundary —
+the system circled the defect without naming the conflict. Fix identified for future work:
+contradiction-oriented retrieval that deliberately pairs same-topic passages across documents
+before critique.</p>
+<h3>7.3 Citation-layer imbalance</h3>
+<p>In the measured techno-functional scope, all resolved citations came from the engagement
+layer: the 60/40 context blend guarantees regulatory chunks are <i>in context</i> but not that
+they are the best <i>citation</i>. Regulatory-flavoured scopes (e.g. Regulation&nbsp;E error
+resolution) and track-aware artifact tagging are the identified tuning path.</p>
+<h3>7.4 Runtime reality</h3>
+<p>Local 7B CPU inference costs 5–12 minutes per call; output breadth is bounded by the
+per-call token budget (a documented dial, not a defect). The stage-resumable design and the
+GUI's run interlock (which refuses to start a second model-loading process while one is
+active) are the operational answers.</p>
+
+<h2>8. Reproducibility</h2>
+<p>Pinned dependencies; local models only; environment-variable override for the model path so
+no file editing is required; per-document content hashing for incremental index rebuilds; all
+generated evidence committed under <code>data/outputs/</code>; 16 unit tests (schema gates,
+critic parsing, refinement identity, evaluation logic) run in seconds without any model.
+Execution: eight numbered commands in the README, or a single end-to-end driver, or the GUI.</p>
+
+<h2>9. Future work</h2>
+<ul>
+<li>Median-of-three critic voting; larger judge via capped API fallback for score reliability.</li>
+<li>Contradiction-oriented retrieval to catch cross-document conflicts (&sect;7.2).</li>
+<li>Regulatory-flavoured scopes and track-aware tagging for citation balance (&sect;7.3).</li>
+<li>Stretch (designed, not built): synthetic NACHA test data plus a deterministic simulator
+with seeded-defect detection; a second corpus to demonstrate domain-agnosticism.</li>
+</ul>
+
+<p class="footnote">Repository: github.com/amitpataskar/capstone-regtest-rag — README contains
+installation, execution and per-file documentation. All measurements in this report are
+reproducible from the committed state files in <code>data/outputs/</code>.</p>
+
+</body>
+</html>

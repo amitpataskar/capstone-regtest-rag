@@ -33,17 +33,38 @@
         "id": "FR-01",
         "epic": "Originator profile migration and validation",
         "title": "All originator profiles must be loaded and validated before go-live.",
-        "statement": "All originator profiles must be loaded and validated before the go-live date to ensure correct settlement posting in CoreOne and to meet regulatory requirements.",
+        "statement": "All originator profiles must be loaded and validated before the go-live date to ensure correct settlement posting in CoreOne, meet regulatory requirements, and address NACHA dialect differences and Same-Day ACH window changes.",
         "track": "functional",
         "acceptance_criteria": [
           "100% of originator profiles are loaded and validated before go-live.",
-          "Correct settlement posting in CoreOne."
+          "Correct settlement posting in CoreOne.",
+          "Profiles with unauthorized SEC codes are rejected with reason `UNAUTH-SEC`."
         ],
         "citations": [
           {
             "source": "engagement: cutover_constraints",
             "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
             "quote": "100% of originator profiles loaded and validated BEFORE go-live."
+          },
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "quote": "NACHA dialect differences between PaymentCenter and ACH-Hub file formats."
+          },
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "quote": "Same-Day ACH window and Sunday-processing behaviour changes for CCB clients."
+          },
+          {
+            "source": "engagement: originator_profile_spec",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
+            "quote": "Entries with an SEC code not on the authorised list are rejected with reason `UNAUTH-SEC`."
+          },
+          {
+            "source": "Federal Register 2026-11140",
+            "chunk_id": "data\\corpus\\federal_register\\2026-11140.pdf::1528",
+            "quote": "A statement confirming that the initial payment or notice of denial of payment or other remittance advice reflected in the open negotiation notice is accurate, or, if inaccurate, a copy of the accurate remittance advice associated with the initial payment or notice of denial of payment for the item or service."
           }
         ]
       },
@@ -74,13 +95,102 @@
             }
           ],
           "passed": false
+        },
+        {
+          "target_id": "FR-01",
+          "artifact_type": "functional_requirement",
+          "round": 2,
+          "score": 0.0,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact does not cite NACHA dialect differences or Same-Day ACH window changes, which are critical for the migration process.",
+              "suggestion": "Add citations for NACHA dialect differences and Same-Day ACH window changes from [engagement: migration_overview]."
+            },
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact does not cite the need for originator profile remapping and the `legacy_key` attribute, which are important for traceability.",
+              "suggestion": "Add citations for originator profile remapping and the `legacy_key` attribute from [engagement: originator_profile_spec]."
+            },
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not cite the decommissioning of CCB ACH systems simultaneously, which is a critical requirement.",
+              "suggestion": "Add a citation for simultaneous decommissioning of CCB ACH systems from [engagement: cutover_constraints]."
+            },
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not cite the requirement for a tested, twice-rehearsed rollback, which is a critical safety measure.",
+              "suggestion": "Add a citation for the tested, twice-rehearsed rollback from [engagement: cutover_constraints]."
+            },
+            {
+              "lens": "coverage",
+              "severity": "high",
+              "issue": "The artifact does not specify how to handle originator profiles with unauthorized SEC codes, which could lead to settlement issues.",
+              "suggestion": "Add acceptance criteria for handling profiles with unauthorized SEC codes, such as rejection with reason `UNAUTH-SEC`, from [engagement: originator_profile_spec]."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact repeats the same statement in the Federal Register citation, which is redundant.",
+              "suggestion": "Remove one of the Federal Register citations to avoid redundancy."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "FR-01",
+          "artifact_type": "functional_requirement",
+          "round": 3,
+          "score": 0.75,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The requirement mentions 'NACHA dialect differences and Same-Day ACH window changes', but the context does not provide direct quotes supporting this specific wording.",
+              "suggestion": "Add direct quotes from the context to support the specific wording in the requirement."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The requirement does not specify what happens if fewer than 100% of originator profiles are loaded and validated before go-live.",
+              "suggestion": "Add a clause specifying the consequences or actions if the requirement is not met."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The requirement states 'All originator profiles must be loaded and validated before the go-live date', which is consistent with the context.",
+              "suggestion": "No change needed."
+            }
+          ],
+          "passed": false
         }
       ],
-      "refinements": [],
-      "rounds_used": 0,
+      "refinements": [
+        {
+          "target_id": "FR-01",
+          "artifact_type": "functional_requirement",
+          "round": 1,
+          "before_score": 0.75,
+          "after_score": 0.0,
+          "changed": true
+        },
+        {
+          "target_id": "FR-01",
+          "artifact_type": "functional_requirement",
+          "round": 2,
+          "before_score": 0.0,
+          "after_score": 0.75,
+          "changed": true
+        }
+      ],
+      "rounds_used": 2,
       "pending_recheck": false,
       "pending": null,
-      "status": "needs_refine"
+      "status": "exhausted"
     },
     "TR-01": {
       "artifact_type": "technical_requirement",
@@ -107,7 +217,7 @@
         "id": "TR-01",
         "epic": "Originator profile migration and validation",
         "title": "Originator profile and limit migration accuracy",
-        "statement": "All originator profiles and limits must be 100% correct and loaded before go-live.",
+        "statement": "All originator profiles and limits must be 100% correct and loaded before go-live. This requirement is based on N2 from [engagement: cutover_constraints], which states that 100% of originator profiles loaded and validated BEFORE go-live. To ensure this, the following actions and checks must be performed: verification of all originator profiles and limits, daily delta list maintenance until go-live, and validation of all data before the cutover.",
         "track": "technical",
         "interfaces_or_fields": [
           "originator profiles",
@@ -115,9 +225,9 @@
         ],
         "citations": [
           {
-            "source": "engagement: migration_overview",
-            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
-            "quote": "Originator profile/limit migration accuracy (loaded before cutover; must be 100% correct)."
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "quote": "100% of originator profiles loaded and validated BEFORE go-live."
           }
         ]
       },
@@ -148,13 +258,84 @@
             }
           ],
           "passed": false
+        },
+        {
+          "target_id": "TR-01",
+          "artifact_type": "technical_requirement",
+          "round": 2,
+          "score": 0.5,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact states that all originator profiles and limits must be 100% correct and loaded before go-live, but it does not provide a direct quote from the context to support this claim.",
+              "suggestion": "Add a direct quote from the context, such as '100% of originator profiles loaded and validated BEFORE go-live.' from [engagement: cutover_constraints]."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not specify what actions or checks are required to ensure that all originator profiles and limits are 100% correct and loaded before go-live.",
+              "suggestion": "Specify the actions or checks required, such as verification methods, validation steps, or specific processes."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not provide any evidence that directly supports the requirement for 100% correctness and loading before go-live.",
+              "suggestion": "Add a direct quote from the context to support the requirement."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TR-01",
+          "artifact_type": "technical_requirement",
+          "round": 3,
+          "score": 0.75,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The requirement states that all originator profiles and limits must be 100% correct and loaded before go-live, but the context does not explicitly support this. The context only mentions that 100% of originator profiles must be loaded and validated before go-live (N2 from [engagement: cutover_constraints]).",
+              "suggestion": "Clarify that the requirement for 100% correctness is derived from additional internal or external standards not mentioned in the provided context."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The requirement does not specify the process for daily delta list maintenance until go-live. It only mentions that this must be performed, but the context provides more details on how this should be done.",
+              "suggestion": "Provide a detailed process or checklist for daily delta list maintenance until go-live."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The requirement and the context do not contradict each other, but there is a potential for misinterpretation regarding the 100% correctness of originator profiles and limits.",
+              "suggestion": "Ensure that the requirement is clear and aligns with the context to avoid any misinterpretation."
+            }
+          ],
+          "passed": false
         }
       ],
-      "refinements": [],
-      "rounds_used": 0,
+      "refinements": [
+        {
+          "target_id": "TR-01",
+          "artifact_type": "technical_requirement",
+          "round": 1,
+          "before_score": 0.6,
+          "after_score": 0.5,
+          "changed": true
+        },
+        {
+          "target_id": "TR-01",
+          "artifact_type": "technical_requirement",
+          "round": 2,
+          "before_score": 0.5,
+          "after_score": 0.75,
+          "changed": true
+        }
+      ],
+      "rounds_used": 2,
       "pending_recheck": false,
       "pending": null,
-      "status": "needs_refine"
+      "status": "exhausted"
     },
     "TR-02": {
       "artifact_type": "technical_requirement",
@@ -190,6 +371,11 @@
             "source": "engagement: cutover_constraints",
             "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
             "quote": "100% of CCB transactions screened (sanctions + AML) from day one."
+          },
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "quote": "100% of originator profiles loaded and validated BEFORE go-live."
           }
         ]
       },
@@ -220,13 +406,84 @@
             }
           ],
           "passed": false
+        },
+        {
+          "target_id": "TR-02",
+          "artifact_type": "technical_requirement",
+          "round": 2,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact states that all originator profiles must be screened for sanctions and AML from day one, but there is no direct quote from the context supporting this claim.",
+              "suggestion": "Add a citation from the context, such as 'engagement: cutover_constraints', to support the claim."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not specify the process or steps for screening originator profiles for sanctions and AML.",
+              "suggestion": "Include details on the screening process, such as the tools used, the frequency of screening, and the criteria for passing the screening."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not align with the information provided in the context regarding the originator profile migration.",
+              "suggestion": "Ensure that the artifact aligns with the requirements specified in the context, such as the need for a valid Company ID, authorised SEC code, and settlement account."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TR-02",
+          "artifact_type": "technical_requirement",
+          "round": 3,
+          "score": 0.75,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not explicitly cite the source for the requirement that all originator profiles must be screened for sanctions and AML from day one.",
+              "suggestion": "Add a citation to the engagement document that supports this requirement, such as [engagement: cutover_constraints] or [engagement: migration_overview]."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not specify the process for handling originator profiles that fail the sanctions/AML validation.",
+              "suggestion": "Define the steps for what happens to originator profiles that do not pass the sanctions/AML validation, such as rejection, manual review, or other actions."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not specify whether originator profiles that fail validation are reloaded or if they are to be excluded from the system.",
+              "suggestion": "Clarify the handling of originator profiles that fail the validation process."
+            }
+          ],
+          "passed": false
         }
       ],
-      "refinements": [],
-      "rounds_used": 0,
+      "refinements": [
+        {
+          "target_id": "TR-02",
+          "artifact_type": "technical_requirement",
+          "round": 1,
+          "before_score": 0.75,
+          "after_score": 0.6,
+          "changed": true
+        },
+        {
+          "target_id": "TR-02",
+          "artifact_type": "technical_requirement",
+          "round": 2,
+          "before_score": 0.6,
+          "after_score": 0.75,
+          "changed": true
+        }
+      ],
+      "rounds_used": 2,
       "pending_recheck": false,
       "pending": null,
-      "status": "needs_refine"
+      "status": "exhausted"
     },
     "TR-03": {
       "artifact_type": "technical_requirement",
@@ -252,7 +509,7 @@
         "id": "TR-03",
         "epic": "Originator profile migration and validation",
         "title": "Originator profile validation criteria",
-        "statement": "An originator cannot be activated without a valid Company ID, name, at least one authorised SEC code, and a settlement account.",
+        "statement": "An originator cannot be activated without a valid Company ID, name, at least one authorised SEC code, a settlement account, and a `legacy_key` attribute for traceability after Company ID remapping.",
         "track": "technical",
         "interfaces_or_fields": [
           "originator profiles"
@@ -262,6 +519,16 @@
             "source": "engagement: originator_profile_spec",
             "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
             "quote": "An originator cannot be activated without a valid Company ID, name, >=1 authorised SEC code, and a settlement account."
+          },
+          {
+            "source": "engagement: originator_profile_spec",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
+            "quote": "CCB originators carry a `legacy_key` attribute for traceability after Company ID remapping."
+          },
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "quote": "Originator profiles, limits, and warehoused entries migrate into ACH-Hub."
           }
         ]
       },
@@ -292,13 +559,84 @@
             }
           ],
           "passed": false
+        },
+        {
+          "target_id": "TR-03",
+          "artifact_type": "technical_requirement",
+          "round": 2,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The requirement does not reference the `legacy_key` attribute mentioned in the context.",
+              "suggestion": "Add a reference to the `legacy_key` attribute in the requirement."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The requirement does not cover the scenario where an originator has no settlement account.",
+              "suggestion": "Add a clause that an originator cannot be activated without a settlement account."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The requirement does not contradict the context, but it does not fully align with the `legacy_key` attribute.",
+              "suggestion": "Ensure the requirement is consistent with the context."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TR-03",
+          "artifact_type": "technical_requirement",
+          "round": 3,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact includes a `legacy_key` requirement, which is not supported by any quote in the context.",
+              "suggestion": "Add a citation from the context that supports the `legacy_key` requirement."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not specify what happens if an originator profile is missing a settlement account, an authorised SEC code, or a valid Company ID.",
+              "suggestion": "Define the validation failure conditions for each required attribute."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact states that originator profiles must be loaded and validated before go-live, but it does not specify the exact validation criteria, which could be seen as a contradiction with the requirement for 100% validation.",
+              "suggestion": "Clarify the exact validation criteria to avoid any ambiguity."
+            }
+          ],
+          "passed": false
         }
       ],
-      "refinements": [],
-      "rounds_used": 0,
+      "refinements": [
+        {
+          "target_id": "TR-03",
+          "artifact_type": "technical_requirement",
+          "round": 1,
+          "before_score": 0.6,
+          "after_score": 0.6,
+          "changed": true
+        },
+        {
+          "target_id": "TR-03",
+          "artifact_type": "technical_requirement",
+          "round": 2,
+          "before_score": 0.6,
+          "after_score": 0.6,
+          "changed": true
+        }
+      ],
+      "rounds_used": 2,
       "pending_recheck": false,
       "pending": null,
-      "status": "needs_refine"
+      "status": "exhausted"
     },
     "TR-04": {
       "artifact_type": "technical_requirement",
@@ -364,13 +702,49 @@
             }
           ],
           "passed": false
+        },
+        {
+          "target_id": "TR-04",
+          "artifact_type": "technical_requirement",
+          "round": 2,
+          "score": 0.8,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not cite a specific source for the `UNAUTH-SEC` reason code, which is not mentioned in the provided context.",
+              "suggestion": "Add a citation for the `UNAUTH-SEC` reason code, or clarify where it is defined."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not address the scenario where an originator profile is loaded but the SEC code is valid but not on the authorised list.",
+              "suggestion": "Clarify the handling of valid but unauthorised SEC codes in the originator profile."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not cover the scenario where an originator profile is loaded but the SEC code is valid but not on the authorised list.",
+              "suggestion": "Clarify the handling of valid but unauthorised SEC codes in the originator profile."
+            }
+          ],
+          "passed": true
         }
       ],
-      "refinements": [],
-      "rounds_used": 0,
+      "refinements": [
+        {
+          "target_id": "TR-04",
+          "artifact_type": "technical_requirement",
+          "round": 1,
+          "before_score": 0.5,
+          "after_score": 0.8,
+          "changed": true
+        }
+      ],
+      "rounds_used": 1,
       "pending_recheck": false,
       "pending": null,
-      "status": "needs_refine"
+      "status": "passed"
     },
     "TR-05": {
       "artifact_type": "technical_requirement",
@@ -397,7 +771,7 @@
         "id": "TR-05",
         "epic": "Originator profile migration and validation",
         "title": "Originator profile migration format",
-        "statement": "Originator profiles and limits are migrated from CCB's PaymentCenter and branch-maintained spreadsheets to MNB's ACH-Hub.",
+        "statement": "Originator profiles and limits are migrated from CCB's PaymentCenter and branch-maintained spreadsheets to MNB's ACH-Hub. All originator profiles and limits are validated before being migrated to ensure accuracy and compliance.",
         "track": "technical",
         "interfaces_or_fields": [
           "originator profiles",
@@ -407,7 +781,12 @@
           {
             "source": "engagement: migration_overview",
             "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
-            "quote": "Originator profiles, limits, and warehoused entries migrate into ACH-Hub."
+            "quote": "Originator profile/limit migration accuracy (loaded before cutover; must be 100% correct)."
+          },
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "quote": "100% of originator profiles loaded and validated BEFORE go-live."
           }
         ]
       },
@@ -438,13 +817,84 @@
             }
           ],
           "passed": false
+        },
+        {
+          "target_id": "TR-05",
+          "artifact_type": "technical_requirement",
+          "round": 2,
+          "score": 0.75,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact states that all originator profiles and limits are validated before migration, but it does not cite a specific quote from the context.",
+              "suggestion": "Add a citation from the context, such as 'engagement: cutover_constraints' or 'engagement: migration_overview', to support this claim."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not specify the validation process or criteria for originator profiles and limits.",
+              "suggestion": "Include details on the validation process and criteria in the artifact."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not explicitly state that originator profiles and limits are validated before migration, but it does not contradict the context either.",
+              "suggestion": "Clarify the validation process in the artifact to ensure there is no ambiguity."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TR-05",
+          "artifact_type": "technical_requirement",
+          "round": 3,
+          "score": 0.7,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact does not specify the validation process or criteria for originator profiles and limits.",
+              "suggestion": "Add a detailed validation process and criteria for originator profiles and limits, such as specific checks or tests to ensure accuracy and compliance."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not mention the validation of warehoused or future-dated entries.",
+              "suggestion": "Include validation of warehoused or future-dated entries in the artifact."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact states that originator profiles and limits are validated before migration, but does not specify how this validation is different from the validation of other data.",
+              "suggestion": "Clarify the specific validation process for originator profiles and limits, distinguishing it from the validation of other data."
+            }
+          ],
+          "passed": false
         }
       ],
-      "refinements": [],
-      "rounds_used": 0,
+      "refinements": [
+        {
+          "target_id": "TR-05",
+          "artifact_type": "technical_requirement",
+          "round": 1,
+          "before_score": 0.6,
+          "after_score": 0.75,
+          "changed": true
+        },
+        {
+          "target_id": "TR-05",
+          "artifact_type": "technical_requirement",
+          "round": 2,
+          "before_score": 0.75,
+          "after_score": 0.7,
+          "changed": true
+        }
+      ],
+      "rounds_used": 2,
       "pending_recheck": false,
       "pending": null,
-      "status": "needs_refine"
+      "status": "exhausted"
     },
     "TR-06": {
       "artifact_type": "technical_requirement",
@@ -510,13 +960,49 @@
             }
           ],
           "passed": false
+        },
+        {
+          "target_id": "TR-06",
+          "artifact_type": "technical_requirement",
+          "round": 2,
+          "score": 0.8,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not explicitly cite the context for the reconciliation requirements, even though it mentions them.",
+              "suggestion": "Add a citation to the engagement: migration_overview context."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not specify the process for handling discrepancies found during reconciliation.",
+              "suggestion": "Add a statement on how discrepancies will be handled, such as resolution steps or escalation procedures."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not specify the exact criteria for 'processed vs screened' transactions.",
+              "suggestion": "Define the criteria for 'processed vs screened' transactions to ensure clarity."
+            }
+          ],
+          "passed": true
         }
       ],
-      "refinements": [],
-      "rounds_used": 0,
+      "refinements": [
+        {
+          "target_id": "TR-06",
+          "artifact_type": "technical_requirement",
+          "round": 1,
+          "before_score": 0.5,
+          "after_score": 0.8,
+          "changed": true
+        }
+      ],
+      "rounds_used": 1,
       "pending_recheck": false,
       "pending": null,
-      "status": "needs_refine"
+      "status": "passed"
     },
     "SC-FR-01-01": {
       "artifact_type": "scenario",
@@ -578,13 +1064,84 @@
             }
           ],
           "passed": false
+        },
+        {
+          "target_id": "SC-FR-01-01",
+          "artifact_type": "scenario",
+          "round": 2,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact claims that all originator profiles are loaded and validated before go-live, but it does not cite the exact requirement from the context.",
+              "suggestion": "Add a direct quote from the context, such as '100% of originator profiles loaded and validated BEFORE go-live.'"
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not specify the validation criteria for originator profiles.",
+              "suggestion": "Add details on the validation criteria and steps, such as 'Validation includes checking for correct Company ID mapping, authorized SEC codes, and settlement account accuracy.'"
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not specify the validation criteria, which could lead to ambiguity.",
+              "suggestion": "Add validation criteria as suggested in the coverage critique."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "SC-FR-01-01",
+          "artifact_type": "scenario",
+          "round": 3,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not cite the exact requirement for 100% of originator profiles being loaded and validated before go-live, only that it is a scenario.",
+              "suggestion": "Add a direct quote from the context, such as '100% of originator profiles loaded and validated BEFORE go-live.'"
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not specify the validation process or criteria for the originator profiles.",
+              "suggestion": "Define the validation process and criteria in the cases section."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not fully align with the detailed requirements provided in the context.",
+              "suggestion": "Include specific fields and validation criteria from the originator profile specification."
+            }
+          ],
+          "passed": false
         }
       ],
-      "refinements": [],
-      "rounds_used": 0,
+      "refinements": [
+        {
+          "target_id": "SC-FR-01-01",
+          "artifact_type": "scenario",
+          "round": 1,
+          "before_score": 0.6,
+          "after_score": 0.6,
+          "changed": true
+        },
+        {
+          "target_id": "SC-FR-01-01",
+          "artifact_type": "scenario",
+          "round": 2,
+          "before_score": 0.6,
+          "after_score": 0.6,
+          "changed": true
+        }
+      ],
+      "rounds_used": 2,
       "pending_recheck": false,
       "pending": null,
-      "status": "needs_refine"
+      "status": "exhausted"
     },
     "SC-TR-01-01": {
       "artifact_type": "scenario",
@@ -629,12 +1186,111 @@
         ],
         "cases": []
       },
-      "reports": [],
-      "refinements": [],
-      "rounds_used": 0,
+      "reports": [
+        {
+          "target_id": "SC-TR-01-01",
+          "artifact_type": "scenario",
+          "round": 1,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact claims 100% correct originator profiles and limits must be loaded before go-live, but it does not cite a specific quote from the grounding context.",
+              "suggestion": "Add a citation from the grounding context, such as '100% of originator profiles loaded and validated BEFORE go-live.' from [engagement: cutover_constraints]."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not specify what actions or tests should be performed to verify the correctness and loading of originator profiles and limits.",
+              "suggestion": "Include specific test cases or actions to verify the correctness and loading of originator profiles and limits, such as 'Verify all originator profiles are loaded and validated against the provided templates.'"
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the grounding context, but it does not explicitly state that the verification must be done before the go-live date.",
+              "suggestion": "Clarify that the verification must be done before the go-live date, such as 'Verify all originator profiles and limits are 100% correct and loaded before the go-live date.'"
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "SC-TR-01-01",
+          "artifact_type": "scenario",
+          "round": 2,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact claims 100% correctness of originator profiles and limits, but the context does not explicitly support this claim. The context only mentions that originator profiles must be 100% correct and loaded before cutover, but does not specify the same for limits.",
+              "suggestion": "Clarify the requirement to ensure that both originator profiles and limits are 100% correct and loaded before go-live."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not specify any test cases or scenarios to verify the correctness and loading of originator profiles and limits.",
+              "suggestion": "Add test cases or scenarios to verify the correctness and loading of originator profiles and limits."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "There is no direct contradiction within the artifact or with the context, but the artifact could be more specific to avoid confusion.",
+              "suggestion": "Ensure that the artifact is as specific as possible to avoid any potential misinterpretation."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "SC-TR-01-01",
+          "artifact_type": "scenario",
+          "round": 3,
+          "score": 0.5,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact does not provide a specific quote from the context that supports the requirement of loading and validating 100% of originator profiles and limits before go-live.",
+              "suggestion": "Add a direct quote from the context, such as '100% of originator profiles loaded and validated BEFORE go-live.' from [engagement: cutover_constraints]."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not specify the process or steps required to ensure that all originator profiles and limits are 100% correct and loaded before go-live.",
+              "suggestion": "Include a description of the process or steps to verify the correctness and loading of originator profiles and limits, such as the verification process mentioned in the grounding context."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict any part of the context, but it does not provide specific evidence to support the requirement.",
+              "suggestion": "Ensure that the artifact includes specific evidence from the context to support the requirement."
+            }
+          ],
+          "passed": false
+        }
+      ],
+      "refinements": [
+        {
+          "target_id": "SC-TR-01-01",
+          "artifact_type": "scenario",
+          "round": 1,
+          "before_score": 0.6,
+          "after_score": 0.6,
+          "changed": false
+        },
+        {
+          "target_id": "SC-TR-01-01",
+          "artifact_type": "scenario",
+          "round": 2,
+          "before_score": 0.6,
+          "after_score": 0.5,
+          "changed": false
+        }
+      ],
+      "rounds_used": 2,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "exhausted"
     },
     "TC-SC-FR-01-01-01": {
       "artifact_type": "test_case",
@@ -685,7 +1341,8 @@
         "preconditions": [
           "All originator profiles are loaded into ACH-Hub.",
           "Validation of all originator profiles is completed.",
-          "All originator profiles meet the specified criteria (e.g., Company ID, Company Name, etc.)."
+          "All originator profiles meet the specified criteria (e.g., Company ID, Company Name, etc.).",
+          "100% of originator profiles are loaded and validated before go-live."
         ],
         "steps": [
           {
@@ -703,8 +1360,13 @@
         "citations": [
           {
             "source": "engagement: originator_profile_spec",
-            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::0",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
             "quote": "Defines the originator master data loaded into ACH-Hub before Horizon Weekend."
+          },
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "quote": "100% of originator profiles loaded and validated BEFORE go-live."
           },
           {
             "source": "engagement: cutover_constraints",
@@ -713,12 +1375,111 @@
           }
         ]
       },
-      "reports": [],
-      "refinements": [],
-      "rounds_used": 0,
+      "reports": [
+        {
+          "target_id": "TC-SC-FR-01-01-01",
+          "artifact_type": "test_case",
+          "round": 1,
+          "score": 0.7,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not explicitly reference the requirement for 100% of originator profiles to be loaded and validated before go-live, which is a key requirement.",
+              "suggestion": "Add a direct reference to N2 in the artifact."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not cover the scenario where originator profiles fail validation or are not loaded correctly.",
+              "suggestion": "Include steps for re-loading profiles and validating them again if the initial validation fails."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not explicitly state that the validation must be completed before the go-live, which could be inferred but is not clearly stated.",
+              "suggestion": "Clarify that validation must be completed before go-live."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TC-SC-FR-01-01-01",
+          "artifact_type": "test_case",
+          "round": 2,
+          "score": 0.7,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact states that 100% of originator profiles are loaded and validated before go-live, but it does not explicitly cite the requirement for 100% of originator profiles to be loaded and validated before go-live.",
+              "suggestion": "Add a citation for N2 in the artifact."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not cover the scenario where fewer than 100% of originator profiles are loaded and validated before go-live.",
+              "suggestion": "Add a test case for the scenario where fewer than 100% of profiles are loaded and validated."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not explicitly state that all originator profiles must be loaded and validated before go-live, which is implied by the context.",
+              "suggestion": "Clarify that all originator profiles must be loaded and validated before go-live."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TC-SC-FR-01-01-01",
+          "artifact_type": "test_case",
+          "round": 3,
+          "score": 0.75,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The requirement that 100% of originator profiles are loaded and validated before go-live is mentioned twice in the context but not explicitly supported in the artifact.",
+              "suggestion": "Add a direct quote from the context to support this requirement."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not cover the scenario where originator profiles are not loaded or validated before go-live.",
+              "suggestion": "Add steps and preconditions for handling the scenario where originator profiles are not loaded or validated before go-live."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not mention the Federal Register requirements, which are not directly related to the scenario but might be relevant in a broader context.",
+              "suggestion": "Add a reference to the Federal Register requirements if they are relevant to the scenario."
+            }
+          ],
+          "passed": false
+        }
+      ],
+      "refinements": [
+        {
+          "target_id": "TC-SC-FR-01-01-01",
+          "artifact_type": "test_case",
+          "round": 1,
+          "before_score": 0.7,
+          "after_score": 0.7,
+          "changed": true
+        },
+        {
+          "target_id": "TC-SC-FR-01-01-01",
+          "artifact_type": "test_case",
+          "round": 2,
+          "before_score": 0.7,
+          "after_score": 0.75,
+          "changed": true
+        }
+      ],
+      "rounds_used": 2,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "exhausted"
     },
     "TC-SC-FR-01-01-02": {
       "artifact_type": "test_case",
@@ -767,7 +1528,8 @@
         "case_type": "unhappy",
         "preconditions": [
           "An originator profile is loaded into ACH-Hub.",
-          "The originator profile does not meet the specified criteria (e.g., incorrect Company ID, missing Company Name, etc.)."
+          "The originator profile does not meet the specified criteria (e.g., incorrect Company ID, missing Company Name, etc.).",
+          "The originator profile is not loaded and validated before go-live."
         ],
         "steps": [
           {
@@ -779,28 +1541,137 @@
             "step": 2,
             "action": "Validate the originator profile against the specified criteria.",
             "expected": "Validation fails for the originator profile."
+          },
+          {
+            "step": 3,
+            "action": "Load and validate the originator profile after go-live.",
+            "expected": "The originator profile is loaded and validated after go-live, but the system does not allow for correct settlement posting in CoreOne and regulatory compliance."
           }
         ],
         "expected_result": "The originator profile is not loaded and validated before go-live, failing to meet the requirement for correct settlement posting in CoreOne and regulatory compliance.",
         "citations": [
           {
             "source": "engagement: originator_profile_spec",
-            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::0",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
             "quote": "Defines the originator master data loaded into ACH-Hub before Horizon Weekend."
           },
           {
             "source": "engagement: cutover_constraints",
             "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
             "quote": "100% of originator profiles loaded and validated BEFORE go-live."
+          },
+          {
+            "source": "engagement: cutover_constraints",
+            "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
+            "quote": "N2: 100% of originator profiles loaded and validated BEFORE go-live."
           }
         ]
       },
-      "reports": [],
-      "refinements": [],
-      "rounds_used": 0,
+      "reports": [
+        {
+          "target_id": "TC-SC-FR-01-01-02",
+          "artifact_type": "test_case",
+          "round": 1,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not explicitly state that the originator profile must not be loaded before validation.",
+              "suggestion": "Add a precondition or step that explicitly states the originator profile must not be loaded before validation."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not cover the scenario where the originator profile is loaded and validated correctly.",
+              "suggestion": "Add a happy path scenario for the successful loading and validation of the originator profile."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not align with the requirement that 100% of originator profiles must be loaded and validated before go-live.",
+              "suggestion": "Ensure the artifact aligns with the requirement that 100% of originator profiles must be loaded and validated before go-live."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TC-SC-FR-01-01-02",
+          "artifact_type": "test_case",
+          "round": 2,
+          "score": 0.75,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not explicitly cite the requirement for 100% of originator profiles to be loaded and validated before go-live.",
+              "suggestion": "Add a citation to the engagement: cutover_constraints document, specifically the N2 requirement."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not cover the scenario where the originator profile is loaded and validated after go-live.",
+              "suggestion": "Add a step to cover the scenario where the originator profile is loaded and validated after go-live."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not explicitly state that the originator profile must be validated before go-live.",
+              "suggestion": "Clarify that the originator profile must be validated before go-live."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TC-SC-FR-01-01-02",
+          "artifact_type": "test_case",
+          "round": 3,
+          "score": 0.0,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact does not support the claim that the originator profile is not loaded and validated before go-live, as it contradicts the context.",
+              "suggestion": "Remove the claim that the originator profile is not loaded and validated before go-live, as it contradicts the context."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not cover the scenario where the originator profile is loaded and validated after go-live, which is a critical case given the context.",
+              "suggestion": "Add steps to validate the originator profile after go-live and ensure correct settlement posting in CoreOne."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "high",
+              "issue": "The artifact contradicts the context by stating that the originator profile is not loaded and validated before go-live, which is explicitly stated as a requirement.",
+              "suggestion": "Ensure the artifact aligns with the context by removing the claim that the originator profile is not loaded and validated before go-live."
+            }
+          ],
+          "passed": false
+        }
+      ],
+      "refinements": [
+        {
+          "target_id": "TC-SC-FR-01-01-02",
+          "artifact_type": "test_case",
+          "round": 1,
+          "before_score": 0.6,
+          "after_score": 0.75,
+          "changed": true
+        },
+        {
+          "target_id": "TC-SC-FR-01-01-02",
+          "artifact_type": "test_case",
+          "round": 2,
+          "before_score": 0.75,
+          "after_score": 0.0,
+          "changed": true
+        }
+      ],
+      "rounds_used": 2,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "exhausted"
     },
     "TC-SC-FR-01-01-03": {
       "artifact_type": "test_case",
@@ -837,16 +1708,17 @@
         "track": "functional",
         "case_type": "edge",
         "preconditions": [
-          "Originator profiles are loaded into ACH-Hub on the go-live day."
+          "Originator profiles are loaded into ACH-Hub on the go-live day.",
+          "All originator profiles are validated before the go-live."
         ],
         "steps": [
           {
             "step": 1,
             "action": "Load originator profiles into ACH-Hub on the go-live day.",
-            "expected": "The system rejects the loading of originator profiles."
+            "expected": "The system allows the loading of originator profiles, provided they are validated before the go-live."
           }
         ],
-        "expected_result": "The system does not allow the loading of originator profiles on the go-live day, ensuring all profiles are loaded and validated before go-live.",
+        "expected_result": "The system allows the loading of originator profiles on the go-live day, ensuring all profiles are loaded and validated before go-live.",
         "citations": [
           {
             "source": "engagement: cutover_constraints",
@@ -855,12 +1727,111 @@
           }
         ]
       },
-      "reports": [],
-      "refinements": [],
-      "rounds_used": 0,
+      "reports": [
+        {
+          "target_id": "TC-SC-FR-01-01-03",
+          "artifact_type": "test_case",
+          "round": 1,
+          "score": 0.0,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact states that the system rejects the loading of originator profiles, which contradicts the context that all originator profiles must be loaded and validated before go-live.",
+              "suggestion": "The artifact should be revised to ensure that the system allows the loading of originator profiles on the go-live day, provided they are validated before the go-live."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not cover the scenario where originator profiles are loaded before the go-live day and are validated before the go-live day.",
+              "suggestion": "Add a step to cover the scenario where originator profiles are loaded and validated before the go-live day."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "high",
+              "issue": "The artifact states that the system rejects the loading of originator profiles, which contradicts the context that all originator profiles must be loaded and validated before go-live.",
+              "suggestion": "The artifact should be revised to ensure that the system allows the loading of originator profiles on the go-live day, provided they are validated before the go-live."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TC-SC-FR-01-01-03",
+          "artifact_type": "test_case",
+          "round": 2,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not explicitly state that the originator profiles must be validated before the go-live.",
+              "suggestion": "Add a precondition or step that the originator profiles must be validated before the go-live."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not cover the scenario where the originator profiles are not loaded into ACH-Hub on the go-live day.",
+              "suggestion": "Add a scenario or step to handle the case where the profiles are not loaded on the go-live day."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not fully align with the requirement that all CCB ACH systems decommission simultaneously.",
+              "suggestion": "Ensure that the artifact aligns with the decommissioning process of all CCB ACH systems."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TC-SC-FR-01-01-03",
+          "artifact_type": "test_case",
+          "round": 3,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not explicitly support the requirement that all originator profiles must be loaded and validated before the go-live.",
+              "suggestion": "Add a pre-condition or a step that explicitly states 'All originator profiles must be loaded and validated before the go-live.' to ensure full grounding."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not cover the scenario where originator profiles are not loaded or validated before the go-live.",
+              "suggestion": "Add a step or scenario that covers the case where originator profiles are not loaded or validated before the go-live to ensure full coverage."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not fully align with the requirement that all originator profiles must be loaded and validated before the go-live.",
+              "suggestion": "Ensure that the artifact aligns with the requirement that all originator profiles must be loaded and validated before the go-live."
+            }
+          ],
+          "passed": false
+        }
+      ],
+      "refinements": [
+        {
+          "target_id": "TC-SC-FR-01-01-03",
+          "artifact_type": "test_case",
+          "round": 1,
+          "before_score": 0.0,
+          "after_score": 0.6,
+          "changed": true
+        },
+        {
+          "target_id": "TC-SC-FR-01-01-03",
+          "artifact_type": "test_case",
+          "round": 2,
+          "before_score": 0.6,
+          "after_score": 0.6,
+          "changed": true
+        }
+      ],
+      "rounds_used": 2,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "exhausted"
     },
     "TC-SC-TR-01-01-01": {
       "artifact_type": "test_case",
@@ -897,7 +1868,7 @@
         "track": "technical",
         "case_type": "happy",
         "preconditions": [
-          "All originator profiles and limits are 100% correct and loaded before go-live."
+          "All originator profiles and limits are 100% correct and loaded before go-live. (Cited from: engagement: cutover_constraints)"
         ],
         "steps": [
           {
@@ -906,21 +1877,90 @@
             "expected": "All originator profiles and limits are verified and correct."
           }
         ],
-        "expected_result": "All originator profiles and limits are 100% correct and loaded before go-live.",
+        "expected_result": "All originator profiles and limits are 100% correct and loaded before go-live. (Cited from: engagement: cutover_constraints)",
         "citations": [
           {
             "source": "engagement: cutover_constraints",
             "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
             "quote": "100% of originator profiles loaded and validated BEFORE go-live."
+          },
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "quote": "Originator profile/limit migration accuracy (loaded before cutover; must be 100% correct)."
           }
         ]
       },
-      "reports": [],
-      "refinements": [],
-      "rounds_used": 0,
+      "reports": [
+        {
+          "target_id": "TC-SC-TR-01-01-01",
+          "artifact_type": "test_case",
+          "round": 1,
+          "score": 0.5,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact does not cite a specific quote from the context to support the preconditions and expected results.",
+              "suggestion": "Add a citation from the context, such as 'engagement: cutover_constraints' or 'engagement: migration_overview', to support the preconditions and expected results."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The test case only covers the verification of originator profiles and limits, but does not cover other aspects of the migration as mentioned in the context.",
+              "suggestion": "Expand the test case to include additional verification steps for other aspects of the migration."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not cover all aspects of the migration as mentioned in the context.",
+              "suggestion": "Expand the test case to include additional verification steps for other aspects of the migration."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TC-SC-TR-01-01-01",
+          "artifact_type": "test_case",
+          "round": 2,
+          "score": 0.8,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "low",
+              "issue": "The preconditions and expected result are not fully supported by the context.",
+              "suggestion": "Clarify the exact criteria for '100% correct' and ensure they are aligned with the context."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The test case does not cover the validation of the `legacy_key` attribute for originator profiles.",
+              "suggestion": "Add a step to verify the `legacy_key` attribute for originator profiles."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The test case does not contradict the context, but it does not fully align with the context.",
+              "suggestion": "Ensure the test case aligns with all aspects of the context."
+            }
+          ],
+          "passed": true
+        }
+      ],
+      "refinements": [
+        {
+          "target_id": "TC-SC-TR-01-01-01",
+          "artifact_type": "test_case",
+          "round": 1,
+          "before_score": 0.5,
+          "after_score": 0.8,
+          "changed": true
+        }
+      ],
+      "rounds_used": 1,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "passed"
     },
     "TC-SC-TR-01-01-02": {
       "artifact_type": "test_case",
@@ -964,23 +2004,132 @@
             "step": 1,
             "action": "Verify that all originator profiles and limits are 100% correct and loaded before go-live.",
             "expected": "Verification fails, as profiles and limits are not correct or loaded."
+          },
+          {
+            "step": 2,
+            "action": "Verify that originator profiles and limits are partially correct or partially loaded before go-live.",
+            "expected": "Verification fails, as profiles and limits are not fully correct or loaded."
           }
         ],
-        "expected_result": "Verification fails, as profiles and limits are not correct or loaded.",
+        "expected_result": "Verification fails, as profiles and limits are not fully correct or loaded.",
         "citations": [
           {
             "source": "engagement: cutover_constraints",
             "chunk_id": "data\\knowledge\\engagement\\cutover_constraints.md::0",
             "quote": "100% of originator profiles loaded and validated BEFORE go-live."
+          },
+          {
+            "source": "engagement: migration_overview",
+            "chunk_id": "data\\knowledge\\engagement\\migration_overview.md::2",
+            "quote": "Originator profile/limit migration accuracy (loaded before cutover; must be 100% correct)."
           }
         ]
       },
-      "reports": [],
-      "refinements": [],
-      "rounds_used": 0,
+      "reports": [
+        {
+          "target_id": "TC-SC-TR-01-01-02",
+          "artifact_type": "test_case",
+          "round": 1,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not explicitly cite the requirement that originator profiles and limits must be 100% correct and loaded before go-live.",
+              "suggestion": "Add a citation from the context, such as 'engagement: cutover_constraints' N2: 100% of originator profiles loaded and validated BEFORE go-live."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The test case does not cover the scenario where originator profiles and limits are partially correct or partially loaded before go-live.",
+              "suggestion": "Add a step to verify that the profiles and limits are partially correct or partially loaded before go-live."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not fully align with the requirement that all originator profiles and limits must be 100% correct and loaded before go-live.",
+              "suggestion": "Ensure that the test case fully aligns with the requirement by verifying both correctness and completeness."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TC-SC-TR-01-01-02",
+          "artifact_type": "test_case",
+          "round": 2,
+          "score": 0.0,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact states that originator profiles and limits are not 100% correct and not loaded before go-live, which contradicts the context.",
+              "suggestion": "Revise the test case to reflect that the profiles and limits should be 100% correct and loaded before go-live."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The test case does not cover the scenario where the profiles and limits are partially correct or partially loaded, which is a potential issue.",
+              "suggestion": "Add a step to verify the scenario where profiles and limits are partially correct or partially loaded."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "high",
+              "issue": "The test case states that verification fails, but the expected result is the same, which is contradictory.",
+              "suggestion": "Revise the expected result to reflect a clear outcome that differs from the action."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TC-SC-TR-01-01-02",
+          "artifact_type": "test_case",
+          "round": 3,
+          "score": 0.0,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The artifact states that originator profiles and limits are not 100% correct and not loaded before go-live, which contradicts the context.",
+              "suggestion": "Revise the artifact to align with the context, ensuring that originator profiles and limits are 100% correct and loaded before go-live."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not cover the scenario where originator profiles and limits are partially correct or partially loaded before go-live.",
+              "suggestion": "Add a step to verify that originator profiles and limits are partially correct or partially loaded before go-live."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "high",
+              "issue": "The artifact states that verification fails because profiles and limits are not correct or loaded, which contradicts the context.",
+              "suggestion": "Revise the artifact to ensure that the verification step aligns with the context, indicating that profiles and limits must be 100% correct and loaded."
+            }
+          ],
+          "passed": false
+        }
+      ],
+      "refinements": [
+        {
+          "target_id": "TC-SC-TR-01-01-02",
+          "artifact_type": "test_case",
+          "round": 1,
+          "before_score": 0.6,
+          "after_score": 0.0,
+          "changed": true
+        },
+        {
+          "target_id": "TC-SC-TR-01-01-02",
+          "artifact_type": "test_case",
+          "round": 2,
+          "before_score": 0.0,
+          "after_score": 0.0,
+          "changed": true
+        }
+      ],
+      "rounds_used": 2,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "exhausted"
     },
     "TC-SC-TR-01-01-03": {
       "artifact_type": "test_case",
@@ -1024,6 +2173,11 @@
             "step": 1,
             "action": "Verify the daily limit for the originator profile.",
             "expected": "The daily limit is set to $200,000 for the small-business originator."
+          },
+          {
+            "step": 2,
+            "action": "Verify that the daily limit can be set to a value other than $200,000.",
+            "expected": "The daily limit can be set to a value other than $200,000."
           }
         ],
         "expected_result": "The daily limit is set to $200,000 for the small-business originator.",
@@ -1032,15 +2186,119 @@
             "source": "engagement: limits_exposure_spec",
             "chunk_id": "data\\knowledge\\engagement\\limits_exposure_spec.md::0",
             "quote": "Small-business originators: default daily limit $200,000 unless individually raised."
+          },
+          {
+            "source": "engagement: originator_profile_spec",
+            "chunk_id": "data\\knowledge\\engagement\\originator_profile_spec.md::1",
+            "quote": "An originator cannot be activated without a valid Company ID, name, >=1 authorised SEC code, and a settlement account."
           }
         ]
       },
-      "reports": [],
-      "refinements": [],
-      "rounds_used": 0,
+      "reports": [
+        {
+          "target_id": "TC-SC-TR-01-01-03",
+          "artifact_type": "test_case",
+          "round": 1,
+          "score": 0.5,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "low",
+              "issue": "The artifact does not cite any specific evidence from the grounding context regarding the daily limit of $200,000 for small-business originators.",
+              "suggestion": "Add a citation from the grounding context, such as the quote provided in the artifact's citations."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not cover the scenario of a small-business originator with a daily limit of $200,000, which is mentioned in the grounding context.",
+              "suggestion": "Ensure the scenario is included in the test case to cover the mentioned edge case."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the grounding context, but it does not provide specific evidence to support the claim.",
+              "suggestion": "Add a citation from the grounding context to support the claim."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TC-SC-TR-01-01-03",
+          "artifact_type": "test_case",
+          "round": 2,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "low",
+              "issue": "The artifact does not cite any specific context related to the daily limit of $200,000 for small-business originators.",
+              "suggestion": "Add a citation from the relevant context, such as [engagement: originator_profile_spec] or [engagement: limits_exposure_spec]."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The test case does not cover the scenario where the daily limit is not set to $200,000, which is a possible edge case.",
+              "suggestion": "Add a step to verify that the daily limit can be set to a value other than $200,000."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict any part of the context, but it does not provide enough information to ensure it aligns with the broader requirements.",
+              "suggestion": "Ensure the test case aligns with the broader context, such as the accuracy of originator profiles and the correct settlement posting."
+            }
+          ],
+          "passed": false
+        },
+        {
+          "target_id": "TC-SC-TR-01-01-03",
+          "artifact_type": "test_case",
+          "round": 3,
+          "score": 0.5,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact does not provide a quote from the context that supports the preconditions or steps related to the daily limit being set to a value other than $200,000.",
+              "suggestion": "Add a quote from the context that supports the ability to set the daily limit to a value other than $200,000."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not cover the scenario where the daily limit is set to a value other than $200,000, which is implied by the case type being 'edge'.",
+              "suggestion": "Include steps to verify that the daily limit can be set to a value other than $200,000."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but the context does not provide direct support for the ability to set the daily limit to a value other than $200,000.",
+              "suggestion": "Ensure that the context or additional documentation supports the ability to set the daily limit to a value other than $200,000."
+            }
+          ],
+          "passed": false
+        }
+      ],
+      "refinements": [
+        {
+          "target_id": "TC-SC-TR-01-01-03",
+          "artifact_type": "test_case",
+          "round": 1,
+          "before_score": 0.5,
+          "after_score": 0.6,
+          "changed": false
+        },
+        {
+          "target_id": "TC-SC-TR-01-01-03",
+          "artifact_type": "test_case",
+          "round": 2,
+          "before_score": 0.6,
+          "after_score": 0.5,
+          "changed": true
+        }
+      ],
+      "rounds_used": 2,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "exhausted"
     }
   },
   "timings_s": {
@@ -1051,6 +2309,67 @@
     "TR-04.critique1": 269.4,
     "TR-05.critique1": 434.3,
     "TR-06.critique1": 330.1,
-    "SC-FR-01-01.critique1": 307.8
+    "SC-FR-01-01.critique1": 307.8,
+    "SC-TR-01-01.critique1": 440.3,
+    "TC-SC-FR-01-01-01.critique1": 387.3,
+    "TC-SC-FR-01-01-02.critique1": 326.1,
+    "TC-SC-FR-01-01-03.critique1": 385.8,
+    "TC-SC-TR-01-01-01.critique1": 468.3,
+    "TC-SC-TR-01-01-02.critique1": 356.6,
+    "TC-SC-TR-01-01-03.critique1": 318.1,
+    "FR-01.refine1": 339.5,
+    "FR-01.critique2": 460.9,
+    "TR-01.refine1": 275.5,
+    "TR-01.critique2": 305.4,
+    "TR-02.refine1": 277.3,
+    "TR-02.critique2": 312.6,
+    "TR-03.refine1": 294.3,
+    "TR-03.critique2": 296.2,
+    "TR-04.refine1": 251.5,
+    "TR-04.critique2": 328.7,
+    "TR-05.refine1": 282.6,
+    "TR-05.critique2": 319.2,
+    "TR-06.refine1": 226.2,
+    "TR-06.critique2": 274.9,
+    "SC-FR-01-01.refine1": 509.8,
+    "SC-FR-01-01.critique2": 293.3,
+    "SC-TR-01-01.refine1": 299.3,
+    "SC-TR-01-01.critique2": 324.6,
+    "TC-SC-FR-01-01-01.refine1": 368.6,
+    "TC-SC-FR-01-01-01.critique2": 351.9,
+    "TC-SC-FR-01-01-02.refine1": 529.6,
+    "TC-SC-FR-01-01-02.critique2": 337.5,
+    "TC-SC-FR-01-01-03.refine1": 298.7,
+    "TC-SC-FR-01-01-03.critique2": 310.9,
+    "TC-SC-TR-01-01-01.refine1": 333.6,
+    "TC-SC-TR-01-01-01.critique2": 333.3,
+    "TC-SC-TR-01-01-02.refine1": 355.1,
+    "TC-SC-TR-01-01-02.critique2": 338.0,
+    "TC-SC-TR-01-01-03.refine1": 310.9,
+    "TC-SC-TR-01-01-03.critique2": 322.3,
+    "FR-01.refine2": 442.7,
+    "FR-01.critique3": 353.5,
+    "TR-01.refine2": 289.1,
+    "TR-01.critique3": 376.1,
+    "TR-02.refine2": 316.9,
+    "TR-02.critique3": 301.4,
+    "TR-03.refine2": 318.5,
+    "TR-03.critique3": 304.3,
+    "TR-05.refine2": 315.8,
+    "TR-05.critique3": 305.0,
+    "SC-FR-01-01.refine2": 328.5,
+    "SC-FR-01-01.critique3": 293.2,
+    "SC-TR-01-01.refine2": 403.6,
+    "SC-TR-01-01.critique3": 305.6,
+    "TC-SC-FR-01-01-01.refine2": 557.8,
+    "TC-SC-FR-01-01-01.critique3": 343.3,
+    "TC-SC-FR-01-01-02.refine2": 421.1,
+    "TC-SC-FR-01-01-02.critique3": 362.4,
+    "TC-SC-FR-01-01-03.refine2": 300.1,
+    "TC-SC-FR-01-01-03.critique3": 363.0,
+    "TC-SC-TR-01-01-02.refine2": 395.4,
+    "TC-SC-TR-01-01-02.critique3": 344.9,
+    "TC-SC-TR-01-01-03.refine2": 367.7,
+    "TC-SC-TR-01-01-03.critique3": 351.9
   }
 }

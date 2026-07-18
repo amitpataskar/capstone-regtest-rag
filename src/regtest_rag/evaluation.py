@@ -26,7 +26,8 @@ def citation_checks(artifact: dict, store) -> List[dict]:
     """Per-citation verification against the live index. Pure lookup, no model."""
     out = []
     citations = artifact.get("citations") or []
-    ids = [c.get("chunk_id", "") for c in citations if c.get("chunk_id")]
+    # dedupe: an artifact may cite the same chunk in several citations
+    ids = list(dict.fromkeys(c.get("chunk_id", "") for c in citations if c.get("chunk_id")))
     found = {ch.chunk_id: ch for ch in store.get_chunks(ids)}
     for c in citations:
         cid = c.get("chunk_id", "")

@@ -57,6 +57,7 @@ class VectorStore:
     def get_chunks(self, chunk_ids: List[str]) -> List[SourceChunk]:
         """Fetch chunks by exact id (citation verification: does the cited chunk exist,
         and does the quoted text actually appear in it?)."""
+        chunk_ids = list(dict.fromkeys(chunk_ids))   # an artifact may cite one chunk twice
         if not chunk_ids:
             return []
         res = self.collection.get(ids=chunk_ids, include=["documents", "metadatas"])
