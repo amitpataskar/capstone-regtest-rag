@@ -12,4 +12,4 @@ Nets: deterministic traceability | blind LLM-judge | human calibration
 - **Judge-measured lift from red-teaming: -0.246** (independent of the critic's own scores)
 
 ## 3. Human calibration of the judge
-- Pending: fill human_review CSV and re-run --stage human, then --stage report
+- 27/30 human labels agree with the judge (**90%** agreement)

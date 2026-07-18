@@ -55,8 +55,9 @@ pass bar. (4)&nbsp;Evaluation: deterministic citation traceability improved from
 to <b>100% (15/15; 31/31 citations resolving to indexed chunks)</b> after refinement — the
 &ge;90% target met on the shipped set. The blind 7B judge proved too volatile for reliable
 absolute scoring (near-binary verdicts, disagreeing with both the critic and the deterministic
-net) — itself a measured finding that motivates the human-calibration net and a larger judge
-as future work.</div>
+net) — itself a measured finding: human calibration upheld 90% of its individual verdicts but
+every disagreement was a judge self-inconsistency, confirming verdicts usable, aggregate
+scores not. A larger judge is the identified future step.</div>
 
 <h2>2. Business problem and objectives</h2>
 <p>When one bank absorbs another's ACH platform ("Project Horizon", the fictional engagement
@@ -192,9 +193,18 @@ critiques are useful but its absolute scores are not evidence</b> — consistent
 volatility in &sect;7.1. The hallucination-rate claim this project stands behind is therefore
 the deterministic one: on the shipped (refined) set, <b>zero artifacts carry an unresolvable
 or uncited claim path</b> (100% citation resolution), while the judge-based rate is reported
-but flagged unreliable. A 30-row human-review sheet (every artifact, both sets, judge verdict
-alongside) is exported for calibration; the agreement rate quantifies judge reliability and
-completes the evaluation design.</p>
+but flagged unreliable. <b>Human calibration (completed): all 30 judgements were reviewed;
+27 (90%) were upheld.</b> The three overturned verdicts share one signature — each is the
+judge contradicting itself on near-identical text: upholding a claim in one twin artifact
+while rejecting the same unsupported element in the other; demoting a verbatim-supported
+claim it had previously scored fully grounded; and overshooting to "ungrounded" where its own
+precedent on the same pattern said "partially grounded". The calibration therefore sharpens
+the conclusion rather than softening it: the judge's individual verdicts are defensible 90%
+of the time, but its inconsistency across near-identical artifacts and its uncalibrated
+binary scoring make aggregate comparisons — such as the &minus;0.246 set delta — unreliable.
+The deterministic net remains the arbiter. Notably, the review also confirmed the judge
+caught real defects the critic missed: a transactions&rarr;profiles transposition in TR-02
+and a refinement that inverted an edge case's meaning.</p>
 
 <h2>7. Honest limitations and diagnosed failures</h2>
 <h3>7.1 Critic score volatility (measured)</h3>

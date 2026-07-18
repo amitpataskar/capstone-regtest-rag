@@ -825,7 +825,128 @@
       }
     }
   },
-  "human": {},
+  "human": {
+    "original.FR-01": {
+      "agrees": true,
+      "notes": ""
+    },
+    "original.TR-01": {
+      "agrees": true,
+      "notes": ""
+    },
+    "original.TR-02": {
+      "agrees": true,
+      "notes": "judge correct on review: source says TRANSACTIONS are screened; artifact transposed this to PROFILES - a real grounding error"
+    },
+    "original.TR-03": {
+      "agrees": true,
+      "notes": ""
+    },
+    "original.TR-04": {
+      "agrees": true,
+      "notes": ""
+    },
+    "original.TR-05": {
+      "agrees": true,
+      "notes": ""
+    },
+    "original.TR-06": {
+      "agrees": true,
+      "notes": ""
+    },
+    "original.SC-FR-01-01": {
+      "agrees": true,
+      "notes": ""
+    },
+    "original.SC-TR-01-01": {
+      "agrees": true,
+      "notes": "judge correct on review: the cited passage covers profiles only; the LIMITS claim is not supported by the cited evidence"
+    },
+    "original.TC-SC-FR-01-01-01": {
+      "agrees": true,
+      "notes": "judge correct on review: the cited passage is a document-purpose sentence and does not support the validation or compliance claims"
+    },
+    "original.TC-SC-FR-01-01-02": {
+      "agrees": true,
+      "notes": ""
+    },
+    "original.TC-SC-FR-01-01-03": {
+      "agrees": true,
+      "notes": ""
+    },
+    "original.TC-SC-TR-01-01-01": {
+      "agrees": false,
+      "notes": "disagree on review: same LIMITS gap the judge itself flagged for SC-TR-01-01 - the judge is inconsistent between the two near-identical artifacts"
+    },
+    "original.TC-SC-TR-01-01-02": {
+      "agrees": true,
+      "notes": ""
+    },
+    "original.TC-SC-TR-01-01-03": {
+      "agrees": true,
+      "notes": ""
+    },
+    "refined.FR-01": {
+      "agrees": true,
+      "notes": ""
+    },
+    "refined.TR-01": {
+      "agrees": true,
+      "notes": "agree: the rewrite leaked citation commentary into the requirement text itself - defective as an artifact regardless of the underlying claim"
+    },
+    "refined.TR-02": {
+      "agrees": true,
+      "notes": ""
+    },
+    "refined.TR-03": {
+      "agrees": false,
+      "notes": "disagree on review: four of five elements are supported verbatim and only legacy_key is uncited - partially_grounded (as the judge gave refined FR-01 for the same pattern) would be right; ungrounded overshoots"
+    },
+    "refined.TR-04": {
+      "agrees": true,
+      "notes": ""
+    },
+    "refined.TR-05": {
+      "agrees": true,
+      "notes": ""
+    },
+    "refined.TR-06": {
+      "agrees": true,
+      "notes": ""
+    },
+    "refined.SC-FR-01-01": {
+      "agrees": true,
+      "notes": ""
+    },
+    "refined.SC-TR-01-01": {
+      "agrees": true,
+      "notes": ""
+    },
+    "refined.TC-SC-FR-01-01-01": {
+      "agrees": true,
+      "notes": ""
+    },
+    "refined.TC-SC-FR-01-01-02": {
+      "agrees": true,
+      "notes": ""
+    },
+    "refined.TC-SC-FR-01-01-03": {
+      "agrees": true,
+      "notes": "agree: the rewrite inverted the edge case's meaning (allows vs must-not-allow) and now contradicts the cited constraint - the judge caught a real refinement regression"
+    },
+    "refined.TC-SC-TR-01-01-01": {
+      "agrees": true,
+      "notes": ""
+    },
+    "refined.TC-SC-TR-01-01-02": {
+      "agrees": true,
+      "notes": ""
+    },
+    "refined.TC-SC-TR-01-01-03": {
+      "agrees": false,
+      "notes": "disagree on review: the claim matches the cited passage verbatim and the judge itself scored the identical original text fully grounded - the demotion to partially_grounded is judge inconsistency"
+    }
+  },
   "timings_s": {
     "judge.original.FR-01": 101.2,
     "judge.original.TR-01": 63.6,
