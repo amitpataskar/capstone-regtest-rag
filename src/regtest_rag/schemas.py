@@ -46,6 +46,15 @@ class Citation(BaseModel):
     quote: str
 
 
+class Epic(BaseModel):
+    """A testable scope discovered from the engagement repository (pipeline entry point)."""
+    id: str
+    title: str
+    scope_statement: str        # one line, usable directly as the generation scope
+    description: str = ""
+    citations: List[Citation] = Field(default_factory=list)
+
+
 class FunctionalRequirement(BaseModel):
     id: str
     epic: str

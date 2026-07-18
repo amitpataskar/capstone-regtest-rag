@@ -96,7 +96,18 @@ st.caption(f"Index: {index_count():,} chunks | every artifact must cite the exac
 
 with st.sidebar:
     st.header("Run the workflow")
-    scope = st.text_input("Scope / EPIC", value=DEFAULT_SCOPE)
+    st.markdown("**1. Choose the scope** — discover EPICs from the engagement repository "
+                "and click one, or type your own.")
+    if "scope_box" not in st.session_state:
+        st.session_state.scope_box = DEFAULT_SCOPE
+    epics = load_json(OUT / "epics_engagement.json")
+    if epics and epics.get("items"):
+        for it in epics["items"]:
+            if st.button(f"{it['id']} — {it['title']}", key=f"pick_{it['id']}",
+                         use_container_width=True, help=it.get("description", "")):
+                st.session_state.scope_box = it["scope_statement"]
+                st.rerun()
+    scope = st.text_input("Scope / EPIC", key="scope_box")
     slug = slugify(scope)
 
     allowed, reason = guardrails.check_request(scope)
@@ -124,6 +135,9 @@ with st.sidebar:
             launch(scope, "redteam"); st.rerun()
         if c3.button("Evaluate"):
             launch(scope, "eval"); st.rerun()
+        if st.button("Discover EPICs from the engagement repository",
+                     use_container_width=True):
+            launch(scope, "discover"); st.rerun()
     auto = st.toggle("Auto-refresh while running", value=True)
     st.divider()
     st.caption("Heavy stages use a local 7B LLM on CPU (~5-12 min per call). "
@@ -248,8 +262,8 @@ with tab_rt:
         c3.metric("Artifacts refined",
                   sum(1 for e in arts.values() if len(e["reports"]) > 1))
         rows = [{"artifact": a, "type": e["artifact_type"],
-                 "round-1": round(e["reports"][0]["score"], 2),
-                 "final": round(e["reports"][-1]["score"], 2),
+                 "round-1": round(e["reports"][0]["score"], 2) if e["reports"] else None,
+                 "final": round(e["reports"][-1]["score"], 2) if e["reports"] else None,
                  "rounds": e["rounds_used"], "status": e["status"]}
                 for a, e in rt["artifacts"].items()]
         st.dataframe(rows, use_container_width=True)

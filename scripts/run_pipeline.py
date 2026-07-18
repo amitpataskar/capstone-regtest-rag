@@ -25,11 +25,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--scope", required=True, help="EPIC / scope to run end-to-end")
     ap.add_argument("--phases", default="generation,redteam,eval",
-                    help="comma list: generation, redteam, eval")
+                    help="comma list: discover, generation, redteam, eval")
     args = ap.parse_args()
     phases = [p.strip() for p in args.phases.split(",") if p.strip()]
     t0 = time.time()
 
+    if "discover" in phases:
+        if run("discover_epics.py"):
+            print("EPIC discovery failed - stopping."); sys.exit(1)
     if "generation" in phases:
         for stage in GEN_STAGES:
             if run("generate_tests.py", "--scope", args.scope, "--stage", stage):

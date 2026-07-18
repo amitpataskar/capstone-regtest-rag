@@ -9,7 +9,7 @@ The structured-output layer should validate `items` against the Pydantic schemas
 """
 from __future__ import annotations
 
-PROMPT_VERSION = "v0.4.0"  # v0.3.0 reasoning-aware writers + critic; v0.4.0 adds the groundedness judge
+PROMPT_VERSION = "v0.5.0"  # v0.3.0 reasoning-aware writers+critic; v0.4.0 judge; v0.5.0 EPIC discovery
 
 SYSTEM = (
     "You are a meticulous QA/requirements analyst working strictly from grounding context. "
@@ -27,6 +27,28 @@ REASONING_PROTOCOL = """REASON BEFORE YOU WRITE. Work through these steps, then 
 5) SELF-CHECK: remove any claim not backed by a quote; put uncertain/missing/contradictory areas
    in "gaps".
 Ground rule: if the context does not support an item, do not write it - record the gap instead."""
+
+EPIC_DISCOVERY_PROMPT = """You are analysing an engagement knowledge repository to plan test
+coverage for a migration. Below is one representative excerpt per repository document.
+
+Repository excerpts (cite by [source]):
+{context}
+
+REASON BEFORE YOU WRITE. Work through these steps, then output JSON only:
+1) EXTRACT: the major migration capabilities / workstreams the repository describes, each with [source].
+2) GAP-CHECK: note capabilities that are mentioned but under-specified. Do NOT invent capabilities.
+3) DERIVE: 4-8 testable EPICs (scopes) that together cover the extracted capabilities.
+4) CITE: each EPIC quotes the passage that evidences the capability.
+5) SELF-CHECK: drop any EPIC not backed by a quote; record uncertain areas in "gaps".
+
+Output JSON ONLY:
+{{ "reasoning": "2-4 sentences: how the EPICs follow from the repository",
+   "items": [ {{ "id": "EPIC-01", "title": "...",
+                "scope_statement": "one line usable directly as a test-generation scope",
+                "description": "what this EPIC covers and why it matters",
+                "citations": [ {{ "source": "<[source]>", "chunk_id": "", "quote": "verbatim" }} ] }} ],
+   "gaps":  [ {{ "issue": "...", "kind": "ambiguity|missing|contradiction", "sources": ["..."] }} ] }}
+"""
 
 FUNCTIONAL_REQ_PROMPT = """Scope / EPIC: {scope}
 

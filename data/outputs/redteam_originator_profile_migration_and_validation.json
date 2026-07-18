@@ -121,12 +121,40 @@
           }
         ]
       },
-      "reports": [],
+      "reports": [
+        {
+          "target_id": "TR-01",
+          "artifact_type": "technical_requirement",
+          "round": 1,
+          "score": 0.6,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "high",
+              "issue": "The statement 'All originator profiles and limits must be 100% correct and loaded before go-live.' is not fully supported by the context.",
+              "suggestion": "Add a direct quote from the context that supports the statement or clarify the requirement."
+            },
+            {
+              "lens": "coverage",
+              "severity": "medium",
+              "issue": "The artifact does not cover the scenario where originator profiles and limits are partially correct or partially loaded before go-live.",
+              "suggestion": "Define the process and consequences for scenarios where originator profiles and limits are not 100% correct or loaded before go-live."
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "There is no direct contradiction within the artifact, but the artifact may conflict with other parts of the context if not all originator profiles and limits are 100% correct and loaded before go-live.",
+              "suggestion": "Ensure that the artifact aligns with the context by either updating the artifact or the context."
+            }
+          ],
+          "passed": false
+        }
+      ],
       "refinements": [],
       "rounds_used": 0,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "needs_refine"
     },
     "TR-02": {
       "artifact_type": "technical_requirement",
@@ -165,12 +193,40 @@
           }
         ]
       },
-      "reports": [],
+      "reports": [
+        {
+          "target_id": "TR-02",
+          "artifact_type": "technical_requirement",
+          "round": 1,
+          "score": 0.75,
+          "critiques": [
+            {
+              "lens": "grounding",
+              "severity": "medium",
+              "issue": "The artifact's statement does not directly cite a specific quote from the context, even though it aligns with N1.",
+              "suggestion": "Add a citation to N1 or a relevant quote from the engagement: cutover_constraints document."
+            },
+            {
+              "lens": "coverage",
+              "severity": "low",
+              "issue": "The artifact does not specify what happens if an originator profile fails the sanctions/AML screening.",
+              "suggestion": "Add a clause stating the action to be taken if a profile fails the screening, e.g., 'If a profile fails the screening, it will be flagged and reviewed by the compliance team.'"
+            },
+            {
+              "lens": "contradiction",
+              "severity": "low",
+              "issue": "The artifact does not contradict the context, but it does not address the scenario of future-dated entries.",
+              "suggestion": "Clarify the handling of future-dated entries in the context of sanctions/AML validation."
+            }
+          ],
+          "passed": false
+        }
+      ],
       "refinements": [],
       "rounds_used": 0,
       "pending_recheck": false,
       "pending": null,
-      "status": "pending"
+      "status": "needs_refine"
     },
     "TR-03": {
       "artifact_type": "technical_requirement",
@@ -848,6 +904,8 @@
     }
   },
   "timings_s": {
-    "FR-01.critique1": 370.0
+    "FR-01.critique1": 370.0,
+    "TR-01.critique1": 307.7,
+    "TR-02.critique1": 307.4
   }
 }

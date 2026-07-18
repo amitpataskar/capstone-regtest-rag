@@ -148,7 +148,11 @@ python scripts/build_index.py
 # 2. measure baseline retrieval + reranker uplift (writes data/outputs/retrieval_demo.md)
 python scripts/demo_retrieval.py
 
-# 3. grounded generation (requires the GGUF model, see Installation).
+# 3. EPIC discovery (requires the GGUF model): derive testable scopes FROM the
+#    engagement repository — the pipeline's entry point is the repository, not a typed scope
+python scripts/discover_epics.py
+
+# 4. grounded generation (requires the GGUF model, see Installation).
 #    Stage-resumable by design: run the four stages in order; each persists its state,
 #    so an interrupted run resumes at the next stage. Finish with the report.
 python scripts/generate_tests.py --scope "Originator profile migration and validation" --stage freqs
@@ -157,16 +161,16 @@ python scripts/generate_tests.py --scope "Originator profile migration and valid
 python scripts/generate_tests.py --scope "Originator profile migration and validation" --stage cases
 python scripts/generate_tests.py --scope "Originator profile migration and validation" --stage report
 
-# 4. red-team critique -> refine loop (requires the GGUF model; resumable, kill-safe)
+# 5. red-team critique -> refine loop (requires the GGUF model; resumable, kill-safe)
 python scripts/run_redteam.py --scope "Originator profile migration and validation" --stage auto
 
-# 5. evaluation: deterministic traceability + blind LLM-judge + human calibration sheet
+# 6. evaluation: deterministic traceability + blind LLM-judge + human calibration sheet
 python scripts/run_eval.py --scope "Originator profile migration and validation" --stage auto
 
-# 6. OR run everything end-to-end with one command
-python scripts/run_pipeline.py --scope "Originator profile migration and validation"
+# 7. OR run everything end-to-end with one command
+python scripts/run_pipeline.py --scope "Originator profile migration and validation" --phases discover,generation,redteam,eval
 
-# 7. GUI: run any phase from the browser and watch artifacts/scores appear live
+# 8. GUI: discover EPICs, click one, run any phase, watch artifacts/scores appear live
 streamlit run src/regtest_rag/app.py
 ```
 

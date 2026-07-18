@@ -14,7 +14,7 @@ from typing import List
 from pydantic import ValidationError
 
 from . import prompts
-from .schemas import (FunctionalRequirement, TechnicalRequirement, TestScenario,
+from .schemas import (Epic, FunctionalRequirement, TechnicalRequirement, TestScenario,
                       TestCase, RetrievedChunk, Track)
 
 MAX_CHUNK_CHARS = 1200      # per-chunk cap when assembling context (fits n_ctx comfortably)
@@ -84,7 +84,16 @@ def _validate(envelope: dict, schema, retrieved: List[RetrievedChunk],
     return result
 
 
-# ------------------------------------------------------------------ the five writer roles
+# ------------------------------------------------------------------ the writer roles
+def discover_epics(llm, retrieved: List[RetrievedChunk]) -> AgentResult:
+    """Scope discovery: derive testable EPICs from the engagement repository itself,
+    so the pipeline's entry point is the repository, not a human-typed scope.
+    Same enforced-grounding gate as every writer: an uncited EPIC is dropped."""
+    env = llm.complete_envelope(prompts.SYSTEM, prompts.EPIC_DISCOVERY_PROMPT.format(
+        context=context_block(retrieved)))
+    return _validate(env, Epic, retrieved, "EPIC")
+
+
 def write_functional_requirements(llm, scope: str, retrieved: List[RetrievedChunk]) -> AgentResult:
     env = llm.complete_envelope(prompts.SYSTEM, prompts.FUNCTIONAL_REQ_PROMPT.format(
         scope=scope, context=context_block(retrieved)))
